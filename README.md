@@ -6,7 +6,11 @@
 
 参考站点：https://ai-daily-2va.pages.dev
 
-从安装到每天出刊、改稿和部署，见 [使用手册](docs/使用手册.md)。
+![首页](docs/images/home.png)
+
+![首页（窄屏）](docs/images/home-mobile.png)
+
+从安装到每天出刊、改稿和部署，见 [使用手册](docs/使用手册.md)。参与贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 每天一期，包含：
 
@@ -130,6 +134,12 @@ wrangler 版本锁定在 `publish.wrangler.version`，避免 `@latest` 上游依
 本仓库**没有附带** launchd 的 `.plist` 文件和安装脚本，需要的话请按自己的路径自行编写；Linux 可以用 cron 调用 `scripts/daily.sh`。
 
 `scripts/` 下的 `backfill_*.py`、`reprocess.py`、`refill.py`、`fix_thin.py`、`fill_points.py` 是历史数据回填 / 重写用的辅助脚本，日常运行不需要。
+
+---
+
+## 参与贡献
+
+环境、样例构建、密钥和版权边界见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ---
 
