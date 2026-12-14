@@ -11,12 +11,12 @@
 
 <table>
 <tr>
-<td width="49%" align="center" valign="top">
+<td width="50%" align="center" valign="top">
 <img src="docs/images/xhot.png" alt="X热点" width="100%">
 <br>
 X热点
 </td>
-<td width="49%" align="center" valign="top">
+<td width="50%" align="center" valign="top">
 <img src="docs/images/home-mobile.png" alt="手机版" width="100%">
 <br>
 手机版
