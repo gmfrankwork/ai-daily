@@ -4,11 +4,25 @@
 
 Daily Chinese and English AI news rankings, plus X highlights: collected automatically, curated by an LLM, and published as a static site on Cloudflare Pages.
 
-Reference site: https://ai-daily-2va.pages.dev
+Reference site: https://frankaidaily.pages.dev
 
-![Homepage](docs/images/home.png)
+<img src="docs/images/home.png" alt="Home" width="100%">
+<p align="center">Home</p>
 
-![Homepage, narrow screen](docs/images/home-mobile.png)
+<table>
+<tr>
+<td width="49%" align="center" valign="top">
+<img src="docs/images/xhot.png" alt="X Hot Topics" width="100%">
+<br>
+X Hot Topics
+</td>
+<td width="49%" align="center" valign="top">
+<img src="docs/images/home-mobile.png" alt="Mobile" width="100%">
+<br>
+Mobile
+</td>
+</tr>
+</table>
 
 For installation, daily publishing, edits, and deployment, see the [usage manual](docs/manual.en.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 

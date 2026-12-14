@@ -146,7 +146,7 @@ Before publishing, edit `config/settings.yaml`:
 
 News sources are in `config/sources.yaml`. Each source has `name`, `lang`, `tier`, `type`, and `url`. `tier` 1 is a first-hand source, 2 is a high-quality secondary source, and 3 is general news that needs keyword filtering.
 
-The repository defaults for `site.title`, `site.author`, `site.base_url`, and `publish.wrangler.project` are placeholders. Change them before deploying your own site. The reference site is linked from the README: https://ai-daily-2va.pages.dev.
+The repository defaults for `site.title`, `site.author`, `site.base_url`, and `publish.wrangler.project` are placeholders. Change them before deploying your own site. The reference site is linked from the README: https://frankaidaily.pages.dev.
 
 ## 9. Publish to Cloudflare Pages
 
