@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}搜索 — {{ site.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>搜索</h1>
+  <p class="meta">在已发布的所有期次里查标题和摘要</p>
+</section>
+
+<div class="search-box">
+  <input id="q" type="search" placeholder="输入关键词，比如 Anthropic、算力、开源…" autocomplete="off" autofocus>
+  <p class="search-hint" id="hint">共 <span id="total">—</span> 条记录</p>
+</div>
+
+<ul class="search-results" id="results"></ul>
+
+<p class="notice" id="noscript">搜索需要 JavaScript。也可以直接翻 <a href="{{ root }}archive.html">归档</a>。</p>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var results = document.getElementById('results');
+  var hint = document.getElementById('hint');
+  var total = document.getElementById('total');
+  var noscript = document.getElementById('noscript');
+  if (noscript) noscript.style.display = 'none';
+
+  var index = [];
+  fetch('{{ root }}search-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      index = data.items || [];
+      total.textContent = index.length;
+      var kw = new URLSearchParams(location.search).get('q') || '';
+      q.value = kw;
+      render(kw);
+    })
+    .catch(function () { hint.textContent = '索引加载失败'; });
+
+  function esc(s) {
+    return (s || '').replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function render(kw) {
+    kw = (kw || '').trim().toLowerCase();
+    if (!kw) { results.innerHTML = ''; hint.innerHTML = '共 <span id="total">' + index.length + '</span> 条记录'; return; }
+    var words = kw.split(/\s+/);
+    var hits = index.filter(function (it) {
+      var hay = (it.t + ' ' + it.s + ' ' + it.src).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+    }).slice(0, 80);
+    hint.textContent = hits.length ? ('找到 ' + hits.length + ' 条') : '没有匹配的条目';
+    results.innerHTML = hits.map(function (it) {
+      return '<li>' +
+        '<a class="t" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + esc(it.t) + '</a>' +
+        (it.s ? '<p class="d">' + esc(it.s) + '</p>' : '') +
+        '<p class="m"><a href="' + esc(it.p) + '">' + esc(it.d) + '</a> · ' + esc(it.src) + '</p>' +
+        '</li>';
+    }).join('');
+  }
+
+  var timer;
+  q.addEventListener('input', function () {
+    clearTimeout(timer);
+    var v = q.value;
+    timer = setTimeout(function () { render(v); }, 120);
+  });
+})();
+</script>
+{% endblock %}

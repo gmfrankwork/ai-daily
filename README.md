@@ -1,1 +1,132 @@
-# ai-daily
+# AI 日报
+
+每日中英文 AI 热点榜单 + X 热点：机器采集、LLM 策展、静态发布到 Cloudflare Pages。
+
+参考站点：https://ai-daily-2va.pages.dev
+
+从安装到每天出刊、改稿和部署，见 [使用手册](docs/使用手册.md)。
+
+每天一期，包含：
+
+| 板块 | 数量 | 数据 | 页面 |
+|---|---|---|---|
+| 中文选题 | 约 10 条 | `data/daily/YYYY-MM-DD.json` → `zh` | `/zh`、`/d/<日期>-zh` |
+| 英文选题 | 约 10 条 | 同上 → `en` | `/en`、`/d/<日期>-en` |
+| 论文精选 | 约 5 篇 | 同上 → `papers` | `/d/<日期>-papers` |
+| X热点 | 若干组，按产品／基建／中文生态等分 4 栏 | `data/xhot/YYYY-MM-DD.json` | `/x`、`/x/<日期>` |
+
+> **关于 X热点**：X热点由每天的例行任务整理后写入 `data/xhot/YYYY-MM-DD.json`，`publish` / `build` 时由 `pipeline/render.py` 渲染成 `/x` 页面。
+> **管线目前还没有自动抓取 X 的命令**，X热点需要另行准备好再放进 `data/xhot/`。编辑标准见 `data/notes/xhot-editorial.md`。
+
+---
+
+## 目录
+
+```
+config/
+  settings.yaml        站点 / 抓取 / 打分 / LLM / 发布 / 统计 / X热点 参数
+  sources.yaml         新闻源清单（tier / 类型 / 过滤规则）
+pipeline/
+  collect.py           抓取 + 归一化 + 时效 / 关键词 / 媒体黑白名单过滤
+  rank.py              标题聚类去重 + 打分
+  curate.py            DeepSeek 挑选条目并写摘要（失败自动降级为按分数取前 N）
+  body.py              抓原文正文，提高摘要质量（带磁盘缓存）
+  papers.py            论文板块（HF Daily Papers + arXiv）
+  contrast.py          中英视角差异
+  editorial.py         编辑导语
+  render.py            Jinja2 → 静态站（含 X热点页面）
+  cli.py               命令入口：fetch / build / publish / serve
+templates/             页面模板 + 样式
+data/
+  daily/               每日中英文成品（本仓库只附最近两天样例）
+  xhot/                每日 X热点（本仓库只附最近两天样例）
+  notes/               人写导语 + X热点编辑标准
+  raw/                 抓取快照（运行时生成，不入库）
+  cache/               正文缓存（运行时生成，不入库）
+site/                  构建产物（运行时生成，不入库），作为 Cloudflare Pages 的输出目录
+scripts/               辅助脚本（历史数据回填、macOS 定时任务）
+```
+
+数据与渲染解耦：`data/daily/*.json` 与 `data/xhot/*.json` 是事实来源，`site/` 随时可以删掉重建。
+
+---
+
+## 快速开始
+
+需要 Python ≥ 3.9 和 [uv](https://docs.astral.sh/uv/)。
+
+```bash
+uv sync
+cp .env.example .env     # 填入 DEEPSEEK_API_KEY；.env 已被 .gitignore 排除
+
+uv run python -m pipeline fetch                  # 只抓取，检查各新闻源健康度
+uv run python -m pipeline build                  # 抓取 → 打分 → 策展 → 生成草稿预览
+uv run python -m pipeline serve                  # 本地预览草稿（默认草稿目录）
+uv run python -m pipeline publish --no-push      # 发布草稿并构建 site/，不上传
+uv run python -m pipeline serve --published      # 本地预览已构建的站点
+```
+
+- `build --date YYYY-MM-DD` 指定日期；`build --force` 覆盖已发布的同日期草稿。
+- `build --publish` 生成后直接构建并上传（适合定时任务）。
+- `publish` 默认会要求确认，`--yes` 跳过确认；`--no-push` 只构建不部署。
+- 没有配置 `DEEPSEEK_API_KEY` 时自动降级为「按分数取前 10」，管线仍能跑通。
+
+---
+
+## LLM：DeepSeek
+
+`config/settings.yaml → llm` 默认使用 DeepSeek（`https://api.deepseek.com/v1`，`deepseek-chat`），
+密钥从环境变量 `DEEPSEEK_API_KEY` 读取（`llm.api_key_env` 可改名）。也可以换成其他 OpenAI 兼容端点。
+
+---
+
+## 部署到 Cloudflare Pages
+
+### A. wrangler 直传（推荐）
+
+```bash
+npx wrangler login                      # 浏览器授权一次
+npx wrangler pages project create <你的项目名> --production-branch main   # 只需一次
+# 修改 config/settings.yaml：publish.wrangler.project 改成你的项目名，publish.wrangler.enabled: true
+uv run python -m pipeline publish --yes  # 构建 + 上传
+```
+
+CI 或无交互环境用 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` 环境变量替代 `wrangler login`。
+wrangler 版本锁定在 `publish.wrangler.version`，避免 `@latest` 上游依赖变动导致部署失败。
+
+### B. GitHub + Pages 自动构建
+
+1. 推送仓库，Pages → Connect to Git，构建命令留空，输出目录 `site`。
+2. `publish.git_push: true`，之后每次 `publish` 推送即触发部署。
+
+部署前把 `config/settings.yaml` 里的 `site.title`、`site.author`、`site.base_url` 改成你自己的站名和域名。
+
+---
+
+## 统计：Cloudflare Web Analytics
+
+`config/settings.yaml → analytics.cloudflare_token` 默认为空（不注入统计脚本）。
+需要统计时，在 Cloudflare Dashboard → Web Analytics → Add a site 拿到 token 填进去，模板会自动注入 beacon。
+如果在 Pages 项目内开启了 Web Analytics，这里保持留空，避免重复计数。
+
+---
+
+## 定时运行（可选，macOS）
+
+`scripts/daily.sh` 会执行 `uv run python -m pipeline build --publish`，日志写到 `data/logs/`，并用 macOS 通知、Bark 或 Telegram 提醒结果。
+`scripts/catchup.sh` 在当天草稿缺失时补跑一次。`scripts/enable-daily.sh` / `scripts/disable-daily.sh` 用于开关已安装的 launchd 任务。
+本仓库**没有附带** launchd 的 `.plist` 文件和安装脚本，需要的话请按自己的路径自行编写；Linux 可以用 cron 调用 `scripts/daily.sh`。
+
+`scripts/` 下的 `backfill_*.py`、`reprocess.py`、`refill.py`、`fix_thin.py`、`fill_points.py` 是历史数据回填 / 重写用的辅助脚本，日常运行不需要。
+
+---
+
+## 版权边界
+
+页面只保留标题、本站自写的摘要 / 要点和原文链接，不转载原文全文。样例数据同样只包含这些字段。
+
+---
+
+## 许可证
+
+[MIT](LICENSE)

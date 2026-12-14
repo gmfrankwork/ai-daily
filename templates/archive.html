@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}归档 — {{ site.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>归档</h1>
+  <p class="meta">共 {{ total }} 期 · 按月份分组</p>
+</section>
+
+{% for m in months %}
+<h2 class="month-title">{{ m.month }}<span class="muted"> · {{ m.days|length }} 期 · 中 {{ m.zh }} / 英 {{ m.en }}</span></h2>
+<ul class="archive-list">
+  {% for d in m.days %}
+  <li>
+    <a href="{{ root }}d/{{ d.date }}.html">{{ d.date }}</a>
+    <span class="muted">{{ d.zh|length }} 中文 · {{ d.en|length }} 英文</span>
+    {% if d.top_title %}<span class="archive-top">{{ d.top_title }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">还没有已发布的日报</p>
+{% endfor %}
+{% endblock %}

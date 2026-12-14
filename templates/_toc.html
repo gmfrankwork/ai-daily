@@ -1,0 +1,16 @@
+{% if toc and toc|length %}
+<aside class="toc-rail" aria-label="本期目录">
+  <div class="rail-block">
+    <p class="rail-title">本期目录</p>
+    <ol class="toc-list">
+      {% for t in toc %}
+      {% set tid = t.id if t.id is defined else ('item-' ~ t.rank) %}
+      <li><a href="#{{ tid }}" data-toc="{{ tid }}">
+        <span class="toc-num">{{ t.rank }}</span>
+        <span class="toc-text">{{ t.title }}</span>
+      </a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</aside>
+{% endif %}

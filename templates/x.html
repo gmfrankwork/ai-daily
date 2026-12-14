@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}X热点 — {{ site.title }}{% endblock %}
+{% block content %}
+<div class="with-side">
+{% include "_x_rail.html" %}
+<div class="with-side-main">
+<section class="hero">
+  <h1>X热点</h1>
+  <p class="meta">X AI 日报 · 官方一手硬新闻 · 共 {{ total }} 期</p>
+</section>
+
+{% if editor_note %}
+<p class="editor-note">
+  <span class="note-label">编辑导语</span>{{ editor_note }}
+</p>
+{% endif %}
+
+<div class="x-ledger" role="list">
+{% for d in entries %}
+  <a class="x-entry" href="{{ root }}x/{{ d.date }}.html" role="listitem">
+    <time class="x-entry__date" datetime="{{ d.date }}">
+      <span class="x-entry__day">{{ d.day }}</span>
+      <span class="x-entry__month">{{ d.ym }}</span>
+      <span class="x-entry__weekday">{{ d.weekday }}</span>
+    </time>
+    <span class="x-entry__main">
+      <span class="x-entry__title">{{ d.title_short }}</span>
+      <span class="x-entry__lead">{{ d.lead }}</span>
+      <span class="x-entry__meta"><span class="x-entry__count">{{ d.count }} 条</span></span>
+    </span>
+    <span class="x-entry__arrow" aria-hidden="true">→</span>
+  </a>
+{% else %}
+  <p class="empty">还没有 X 热点简报</p>
+{% endfor %}
+</div>
+</div>
+</div>
+{% endblock %}

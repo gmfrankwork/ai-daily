@@ -1,0 +1,205 @@
+{
+  "title": "X AI 日报",
+  "date": "2026-12-13",
+  "weekdayHint": "周日",
+  "window": "2026-12-12 上午 至 2026-12-13 上午（Asia/Shanghai）",
+  "coverage": "完整",
+  "summary": "本窗主线是「OpenAI 数学仓库的重磅声称，与 GPT-6.3 Astra 的真实任务评测」。OpenAI 数学仓库 12 月 12 日新增 12 篇手稿，声称证明 Schanuel 猜想、abc 猜想与推广黎曼猜想，但仓库说明称并非所有结果都有 Lean 形式化，尚待数学界检验。评测侧，Arena 的 Agent Arena Index 上 GPT-6.3 Astra（Max）首秀第 2，Artificial Analysis 的 AA-Robotics v0.1 给它 96 分。产业侧，WSJ 报道 OpenAI 11 月多数营收目标未达成，华为称 2026 年昇腾发货量突破百万。中文侧，Kimi 与华为昇腾完成 K3.1 Pro 超节点训推适配。",
+  "storyCount": 7,
+  "editor_note_list": "最新一期（12/13）主线：OpenAI 数学仓库的重磅声称，与 GPT-6.3 Astra 的真实任务评测。按本站编辑标准，优先官方与评测机构一手、可核验数字——数学仓库的 12 篇手稿与验证状态回对 openai/math 的 history.md 与 README；Agent Arena 的 1,385 分、AA-Robotics 的 96 分与 Solon 1.0 的 74 分回对 Arena 与 Artificial Analysis 原帖；营收数字回对 WSJ 报道及 TechCrunch 等转述，昇腾发货量回对徐直军致辞全文，Kimi 昇腾适配回对 IT之家与《科创板日报》。对未经同行评审的数学声称，写明「声称」与验证边界；少放纯 vibe／二手解读作头条。",
+  "sections": [
+    {
+      "id": "models-products",
+      "title": "模型、产品与应用",
+      "stories": [
+        {
+          "id": "arena-agent-index-gpt-6-3",
+          "title": "Arena：GPT-6.3 Astra（Max）在 Agent Arena Index 以 1,385 分首秀第 2，较 GPT-6.2 Astra 的第 13 上升 154 分；与 Claude Fable 5.2 的差距由 200 分缩至 46 分",
+          "what": "北京时间 12/13 04:10，@arena 发帖称，OpenAI 的 GPT-6.3 Astra（Max）在基于全球社区 3.4K 次真实智能体会话的 Agent Arena Index 上首秀第 2，得分 1,385；GPT-6.2 Astra 排第 13，提升 154 分，并超过 Claude Opus 5.5（1,361）和 Gemini 4 Neon（1,318），与第一名 Claude Fable 5.2 的差距由 200 分缩至 46 分。Arena 还列出：Agent Arena 总榜、Coding、Work、Multimodal 四个指数均为第 2，Chat Index 第 5；单任务 API 成本中位数 4.00 美元，落在性价比帕累托前沿。06:48 的后续帖称，结合 Agent Arena 真实数据和 SemiAnalysis 对 API 等效用量的估算，200 美元的 ChatGPT Pro 订阅每月约可用 2,650 次任务，GPT-6.2 Astra 时为 982 次；单任务 API 成本中位数由 3.60 美元升至 4.00 美元（+11%），因 OpenAI 把订阅内含用量提高两倍，折算后的订阅单任务成本下降 63%。",
+          "why": "12/12 已报道的第三方评测主要是 Artificial Analysis 综合指数与 Code Arena: WebDev。Agent Arena 衡量的是真实用户交给智能体的长周期任务，补上了「真实使用中表现如何」这一口径；订阅可用任务数的估算则把「3 倍用量」换算成了用户能感知的次数。",
+          "posts": [
+            {
+              "label": "Arena：GPT-6.3 Astra（Max）首秀 Agent Arena Index 第 2",
+              "handle": "@arena",
+              "time": "12-13 04:10",
+              "views": "约 4.3 万",
+              "likes": "345",
+              "replies": "29",
+              "url": "https://x.com/arena/status/2131844160198148415"
+            },
+            {
+              "label": "Arena：200 美元 Pro 订阅每月约 2,650 次任务，GPT-6.2 时为 982 次",
+              "handle": "@arena",
+              "time": "12-13 06:48",
+              "views": "1617",
+              "likes": "8",
+              "replies": "1",
+              "url": "https://x.com/arena/status/2131883829619290542"
+            }
+          ],
+          "verify": "1,385 分、3.4K 次会话、第 13→第 2、154 分、与 Fable 5.2 差距 200→46 分、1,361／1,318 分、各分榜名次与 4.00 美元，均来自 @arena 12/13 04:10 原帖；2,650 对 982 次、+11%、−63% 来自 @arena 06:48 原帖，其中 API 等效用量依赖 SemiAnalysis 估算。",
+          "judgment": "这是 Arena 社区投票数据，受用户群体与任务分布影响，不等于标准化基准测试。2,650 次任务是估算值，依赖用量假设，实际可用次数因任务长短而异。"
+        },
+        {
+          "id": "aa-robotics-gpt-6-3",
+          "title": "Artificial Analysis：GPT-6.3 Astra 在 AA-Robotics v0.1 得 96 分，比 GPT-6.2 Astra 的 79 分高 17 分，为该评测目前最高",
+          "what": "北京时间 12/12 08:13，@ArtificialAnlys 发帖称，GPT-6.3 Astra 在 AA-Robotics v0.1 上得 96 分，是其零样本研究预览任务中测得的最高分，比 GPT-6.2 Astra 的 79 分高 17 分。Artificial Analysis 还称，自 GPT-6 Astra 发布以来的 14 周里，Astra 系列在 AA-Robotics v0.1 上的得分累计提高 27 分，单任务耗时从 32 分钟降至 22 分钟。",
+          "why": "这是第三方评测机构对 GPT-6.3 Astra 在机器人相关任务上的量化结果，补充了编程、成本之外的能力维度。",
+          "posts": [
+            {
+              "label": "Artificial Analysis：GPT-6.3 Astra 在 AA-Robotics v0.1 得 96 分",
+              "handle": "@ArtificialAnlys",
+              "time": "12-12 08:13",
+              "views": "约 26.5 万",
+              "likes": "2504",
+              "replies": "80",
+              "url": "https://x.com/ArtificialAnlys/status/2131542968603668871"
+            }
+          ],
+          "verify": "96 分、79 分、17 分、14 周、+27 分、32→22 分钟均来自 @ArtificialAnlys 原帖。",
+          "judgment": "AA-Robotics v0.1 是研究预览版评测，测的是零样本任务，不代表真实机器人在物理环境中的表现。"
+        },
+        {
+          "id": "aa-decision-solon",
+          "title": "Artificial Analysis：Sciforium 的决策模型 Solon 1.0 在 Decision Index v2.1 得 74 分，每 100 万次任务成本 74 美元，约为领先模型的一半",
+          "what": "北京时间 12/12 10:52，@ArtificialAnlys 发帖称，Sciforium 的决策模型 Solon 1.0 在 Artificial Analysis Decision Index v2.1 上得 74 分，落后于 SubQ Snap 1.3（77）和 d1.3-ultra（76），差距在 3 分以内；每 100 万次 Decision Index 任务成本 74 美元，两者分别为 137 美元和 133 美元，约为其一半。Solon 1.0 定价为每 100 万输入 token 0.021 美元，上下文窗口 256K。",
+          "why": "决策模型用于智能体运行中的高频判断，成本差异直接影响大规模调用的开销。第三方评测给出了分数与成本的对照。",
+          "posts": [
+            {
+              "label": "Artificial Analysis：Solon 1.0 在 Decision Index 得 74 分，成本约为领先模型一半",
+              "handle": "@ArtificialAnlys",
+              "time": "12-12 10:52",
+              "views": "约 2.6 万",
+              "likes": "161",
+              "replies": "24",
+              "url": "https://x.com/ArtificialAnlys/status/2131582854975160639"
+            }
+          ],
+          "verify": "74 分、77／76 分、74／137／133 美元、0.021 美元、256K 均来自 @ArtificialAnlys 原帖。",
+          "judgment": "Decision Index 是针对决策类任务的专项指数，不能外推为通用能力排名；成本按该指数的任务口径计算。"
+        }
+      ]
+    },
+    {
+      "id": "science-society",
+      "title": "科研与社会",
+      "stories": [
+        {
+          "id": "openai-math-repo-12",
+          "title": "OpenAI 数学仓库新增 12 篇手稿：声称证明 Schanuel 猜想、abc 猜想与针对 Dedekind ζ 函数的推广黎曼猜想；仓库说明称并非所有结果都有 Lean 形式化",
+          "what": "北京时间 12/13 01:29，@danintheory 发帖「We made a transcendent update to our math repo.」，链接指向 OpenAI 公开数学仓库 openai/math 的更新记录。记录写明 12 月 12 日新增 12 篇手稿，分三组：超越数理论 8 篇，包括 Schanuel 猜想、p 进 Schanuel 猜想、Mumford–Tate 猜想等；丢番图问题 3 篇，包括 abc 猜想的显式界；另有 1 篇关于 Dedekind ζ 函数的推广黎曼猜想，即任意数域的 Dedekind ζ 函数非平凡零点都在临界线上，有理数情形就是经典黎曼猜想。记录还提到，12 月 7 日 Levent Alpöge 曾宣布与同事用 Claude 在其中部分问题上取得结果。@sama 02:17 引用该帖写「enjoy!」，@gdb 03:29 引用并写「we are in a discovery renaissance」。",
+          "why": "若这些声称成立，将是 AI 参与数学研究的标志性进展，涉及黎曼猜想这一千禧年大奖难题的推广形式。但结论是否成立，要看数学界的独立检验。",
+          "posts": [
+            {
+              "label": "danintheory：数学仓库的「超越数」更新",
+              "handle": "@danintheory",
+              "time": "12-13 01:29",
+              "views": "约 88.9 万",
+              "likes": "3898",
+              "replies": "154",
+              "url": "https://x.com/danintheory/status/2131803672946630736"
+            },
+            {
+              "label": "sama 引用：enjoy!",
+              "handle": "@sama",
+              "time": "12-13 02:17",
+              "views": "约 24.5 万",
+              "likes": "3102",
+              "replies": "194",
+              "url": "https://x.com/sama/status/2131815797458923800"
+            },
+            {
+              "label": "gdb 引用：we are in a discovery renaissance",
+              "handle": "@gdb",
+              "time": "12-13 03:29",
+              "views": "约 4 万",
+              "likes": "940",
+              "replies": "54",
+              "url": "https://x.com/gdb/status/2131833816721612879"
+            },
+            {
+              "label": "Chubby：OpenAI 发布 12 篇数学论文，列出三项主要声称",
+              "handle": "@kimmonismus",
+              "time": "12-13 01:35",
+              "views": "约 8.6 万",
+              "likes": "1898",
+              "replies": "96",
+              "url": "https://x.com/kimmonismus/status/2131805215082828086"
+            }
+          ],
+          "verify": "12 篇手稿及三组分类、推广黎曼猜想的表述、12 月 7 日 Alpöge 的说明，回对 openai/math 仓库 history.md 的「December 12, 2026」条目；仓库 README 写明这些手稿由一个未公开名称的 OpenAI 内部模型产生，结果处于不同验证阶段，并非都有 Lean 形式化，「未形式化的部分结果可能存在问题」，并称这些手稿更适合视为「原始研究数据」而非成熟论文。",
+          "judgment": "目前是未经同行评审的声称，尚无独立数学家公开确认。Lean 能检查形式化证明是否成立，但不能替代数学界对结果的审阅；OpenAI 自己也提示未形式化的结果可能有误。标题中的「证明了」只能理解为「声称证明」。"
+        }
+      ]
+    },
+    {
+      "id": "compute-industry",
+      "title": "算力与产业",
+      "stories": [
+        {
+          "id": "openai-revenue-slowdown",
+          "title": "WSJ：OpenAI 11 月多数营收目标未达成，企业产品落后内部四季度目标 42%；企业客户销售额环比增 1%，消费者业务增 6%",
+          "what": "北京时间 12/13 01:29，@TechCrunch 发帖称「OpenAI reportedly missed most of its revenue targets in November.」。据《华尔街日报》报道及 TechCrunch、StockAnalysis 等转述：OpenAI 11 月在几乎所有业务板块都落后于四季度目标，其中企业产品落后内部四季度营收目标 42%；广告业务落后季度目标近 20%；总营收 10 月到 11 月仅增长 3%，企业客户销售额环比增 1%，消费者业务增 6%。WSJ 称 GitHub、Jane Street、OpenRouter 等重点客户的支出明显下降，并把原因部分归于今年早些时候的降价和 GPT-6.2 Astra 发布反响平淡；OpenAI 寄望刚发布的 GPT-6.3 Astra 带动增长回升。",
+          "why": "OpenAI 正筹备上市，营收增速直接影响其融资与估值。报道显示，即便旗舰模型快速迭代，商业化增速也可能阶段性放缓。",
+          "posts": [
+            {
+              "label": "TechCrunch：OpenAI 据报 11 月多数营收目标未达成",
+              "handle": "@TechCrunch",
+              "time": "12-13 01:29",
+              "views": "约 2.9 万",
+              "likes": "60",
+              "replies": "12",
+              "url": "https://x.com/TechCrunch/status/2131803543812145193"
+            }
+          ],
+          "verify": "企业产品落后 42%、企业环比 1%、消费者 6%，回对 TechCrunch 12/12 报道与 Bloomberg 对 WSJ 的转述；广告落后近 20%、总营收环比 3%、GitHub／Jane Street／OpenRouter 支出下降，回对 StockAnalysis 对 WSJ 的梳理。WSJ 原文为付费内容，本站依据上述转述核对。",
+          "judgment": "数字来自 WSJ 所见的内部数据，OpenAI 未公开完整财务数据。单月环比波动不等于全年趋势；GPT-6.3 Astra 发布后的销售变化尚无公开数据。"
+        },
+        {
+          "id": "huawei-ascend-1m",
+          "title": "华为徐直军：2026 年昇腾发货量突破百万，超出年初预期；未来 5 年昇腾有望取得 10 倍增长",
+          "what": "北京时间 12/12 13:05，@business（Bloomberg）发帖报道，华为昇腾 AI 计算产品 2026 年发货量超过 100 万，超出预期。据 IT之家刊发的致辞全文，华为轮值董事长徐直军在「2026 全球核心供应伙伴大会」上表示，2026 年昇腾发货量突破百万，超出年初预期，未来 5 年昇腾有望取得 10 倍增长；并称未来几年制约发展的主要短板仍是供应不足。致辞还提到，华为今年经营规模有望突破历史最高值、超过万亿元人民币。华为官方「心声社区」于 12 月 11 日发布了该致辞。",
+          "why": "昇腾是中国 AI 算力的主要国产供给之一。官方给出的年度发货量，是观察国产算力规模的少数可引用数字之一。",
+          "posts": [
+            {
+              "label": "Bloomberg：华为称昇腾 2026 年发货超过 100 万",
+              "handle": "@business",
+              "time": "12-12 13:05",
+              "views": "约 4.5 万",
+              "likes": "165",
+              "replies": "14",
+              "url": "https://x.com/business/status/2131616294474494076"
+            }
+          ],
+          "verify": "「突破百万」「超出年初预期」「未来 5 年 10 倍增长」「供应不足是主要短板」，回对 IT之家刊发的徐直军致辞全文、Bloomberg 与 SCMP 报道；「超过万亿元」为致辞中的预期表述。",
+          "judgment": "「昇腾发货量」是华为口径，未说明按芯片、板卡还是整机计，也没有第三方出货统计对照。10 倍增长是预期，不是承诺。"
+        }
+      ]
+    },
+    {
+      "id": "china-ai",
+      "title": "中文 AI 生态",
+      "stories": [
+        {
+          "id": "kimi-ascend-adaptation",
+          "title": "Kimi 与华为昇腾完成 K3.1 Pro 超节点训推适配：0 Day 推理适配，128 卡昇腾 Atlas 950 SuperPOD 完成 LoRA 训练微调验证",
+          "what": "北京时间 12/12，多家媒体报道，在当日举行的 2026 昇腾开源软件大会上，月之暗面 Kimi 企业业务负责人黄震昕介绍，Kimi 已与华为昇腾合作完成 K3.1 Pro 大模型的超节点训练与推理适配及协同优化，包括 0 Day 推理适配，以及基于 128 卡昇腾 Atlas 950 SuperPOD 的 LoRA 训练微调验证，基于昇腾打通了训练、推理与系统优化的完整链路。12/12 11:39，@NFT_Chen 在 X 上转发了这一消息。",
+          "why": "头部国产模型与国产算力的适配，关系到国产芯片能否承接旗舰模型的部署与微调。0 Day 适配意味着新模型发布当天即可在昇腾上推理。",
+          "posts": [
+            {
+              "label": "NFT中文：Kimi K3.1 Pro 与华为昇腾训推适配打通",
+              "handle": "@NFT_Chen",
+              "time": "12-12 11:39",
+              "views": "约 1.5 万",
+              "likes": "142",
+              "replies": "14",
+              "url": "https://x.com/NFT_Chen/status/2131594823484469285"
+            }
+          ],
+          "verify": "0 Day 推理适配、128 卡 Atlas 950 SuperPOD LoRA 微调验证、打通训练推理与系统优化链路，回对 IT之家现场报道、《科创板日报》（21 财经转载）及大会相关报道。",
+          "judgment": "公开信息以推理适配和 LoRA 微调验证为主，尚未披露在昇腾上进行全量预训练的数据；适配完成不等于训练效率与英伟达方案相当。"
+        }
+      ]
+    }
+  ]
+}

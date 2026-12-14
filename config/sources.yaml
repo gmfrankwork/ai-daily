@@ -1,0 +1,254 @@
+# tier: 1 = 一手/权威源, 2 = 优质二手, 3 = 泛资讯（需关键词过滤）
+# type: rss | html | hn | reddit
+# 2026-10 实测：机器之心 RSS 已下线、36氪/品玩 接口空、虎嗅 超时、Reddit .json 403 —— 均已移除或替换
+# 2026-11 实测：机器之心列表页对采集器返回 WAF 落地页，仍不收录；Axios 无单独 AI RSS，未收录
+sources:
+  # ───────────── 英文：一手 ─────────────
+  - id: hackernews
+    name: Hacker News
+    lang: en
+    tier: 1
+    type: hn
+    url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=40"
+    filter_keywords: true        # HN 首页是泛技术，必须过滤
+
+  - id: openai_blog
+    name: OpenAI
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://openai.com/news/rss.xml"
+    window_hours: 168          # 官方博客更新频率低
+
+  - id: huggingface_blog
+    name: Hugging Face
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://huggingface.co/blog/feed.xml"
+    window_hours: 72
+
+  - id: mit_tr_ai
+    name: MIT Tech Review
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    window_hours: 96
+
+  - id: techcrunch_ai
+    name: TechCrunch AI
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+
+  # 官网无 RSS（/rss.xml、/news/rss.xml、/feed.xml 均 404）。新闻页卡片带 title-link 与 <time>
+  - id: anthropic_news
+    name: Anthropic
+    lang: en
+    tier: 1
+    type: html
+    url: "https://www.anthropic.com/news"
+    pattern: 'class="[^"]*title-link[^"]*" href="(?P<url>/(?:news|research)/[a-z0-9-]+)"[^>]*>(?:(?!</a>)[\s\S]){0,900}?<h3[^>]*>(?P<title>[^<]{8,})</h3>(?:(?!<time>)[\s\S]){0,1600}?<time>(?P<date>[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})</time>'
+    window_hours: 168
+
+  - id: deepmind
+    name: Google DeepMind
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://deepmind.google/blog/rss.xml"
+    window_hours: 168        # 官方博客不是日更
+
+  - id: google_ai_blog
+    name: Google AI Blog
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://blog.google/technology/ai/rss/"
+    window_hours: 168
+
+  # 旧版 blog.research.google Atom 停在 2024；这是现行研究博客
+  - id: google_research
+    name: Google Research
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://research.google/blog/rss/"
+    window_hours: 168
+
+  # /blog/category/artificial-intelligence/feed/ 停在 2019–2020，改用主博客 + 关键词
+  - id: ms_research
+    name: Microsoft Research
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://www.microsoft.com/en-us/research/blog/feed/"
+    filter_keywords: true
+    window_hours: 168
+
+  # 主博客混有 GeForce NOW / 游戏稿，且标题几乎都含 NVIDIA，关键词滤不掉。
+  # generative-ai 分类 feed 可解析；频道名是空的，条目本身正常
+  - id: nvidia_blog
+    name: NVIDIA Blog
+    lang: en
+    tier: 1
+    type: rss
+    url: "https://blogs.nvidia.com/blog/category/generative-ai/feed/"
+    window_hours: 168
+
+  # ───────────── 英文：二手 ─────────────
+  - id: verge_ai
+    name: The Verge
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+
+  - id: simonwillison
+    name: Simon Willison
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://simonwillison.net/atom/everything/"
+
+  - id: arstechnica
+    name: Ars Technica
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    filter_keywords: true
+
+  - id: venturebeat_ai
+    name: VentureBeat AI
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://venturebeat.com/category/ai/feed/"
+
+  - id: wired_ai
+    name: WIRED AI
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+
+  - id: ieee_spectrum_ai
+    name: IEEE Spectrum
+    lang: en
+    tier: 2
+    type: rss
+    url: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"
+    window_hours: 96         # 专题 feed 常常隔一两天才有新稿
+
+  - id: google_news_en
+    name: Google News
+    lang: en
+    tier: 3
+    type: rss
+    url: "https://news.google.com/rss/search?q=artificial+intelligence+when:1d&hl=en-US&gl=US&ceid=US:en"
+    # GN 英文源同样泥沙俱下，用主流媒体白名单收口
+    outlet_whitelist:
+      ["Reuters", "Bloomberg", "New York Times", "Wall Street Journal", "Financial Times",
+       "CNBC", "The Verge", "TechCrunch", "Wired", "Ars Technica", "The Information",
+       "VentureBeat", "MIT Technology Review", "AP News", "The Guardian", "Axios",
+       "Fortune", "Business Insider", "Engadget", "ZDNet", "IEEE Spectrum", "Nature",
+       "Science", "The Register", "Tom's Hardware", "CNN", "NPR", "Nikkei",
+       "South China Morning Post", "The Economist", "Politico", "Washington Post",
+       "SiliconANGLE", "The Decoder", "Semafor", "Rest of World"]
+
+  # ───────────── 中文：一手/优质 ─────────────
+  - id: leiphone
+    name: 雷锋网
+    lang: zh
+    tier: 1
+    type: rss
+    url: "https://www.leiphone.com/feed"
+
+  - id: infoq_cn
+    name: InfoQ 中文
+    lang: zh
+    tier: 2
+    type: rss
+    url: "https://www.infoq.cn/feed/ai"
+    filter_keywords: true        # 实测该 feed 混入了大量非 AI 内容
+
+  # 量子位的 RSS 会滞后数天，改抽首页（URL 路径自带日期）
+  - id: qbitai
+    name: 量子位
+    lang: zh
+    tier: 1
+    type: html
+    url: "https://www.qbitai.com/"
+    pattern: 'href="(?P<url>https://www\.qbitai\.com/\d{4}/\d{2}/\d+\.html)"[^>]*>(?P<title>.*?)</a>'
+    # 列表页拿不到准确发布时间，按当前时间处理；靠“每源最多 4 条”防止刷榜
+
+  # RSS 404。文章链接是相对路径 asi-post.html?id=，日期写在卡片里（2026.11.03）
+  - id: xinzhiyuan
+    name: 新智元
+    lang: zh
+    tier: 1
+    type: html
+    url: "https://aiera.com.cn/asi-articles.html"
+    pattern: 'href="(?P<url>asi-post\.html\?id=\d+)"[\s\S]{0,500}?<h3>(?P<title>[^<]+)</h3>[\s\S]{0,1200}?<span>(?P<date>\d{4}\.\d{2}\.\d{2})</span>'
+
+  # /feed 返回 500，rss.xml 正常。站点本身就是智能产业媒体，不开关键词过滤
+  # （否则「千问 / Grok / Muse」这类标题会被漏掉）
+  - id: zhidx
+    name: 智东西
+    lang: zh
+    tier: 2
+    type: rss
+    url: "https://zhidx.com/rss.xml"
+
+  # ───────────── 中文：泛资讯（关键词过滤）─────────────
+  - id: ifanr
+    name: 爱范儿
+    lang: zh
+    tier: 3
+    type: rss
+    url: "https://www.ifanr.com/feed"
+    filter_keywords: true
+
+  - id: oschina
+    name: 开源中国
+    lang: zh
+    tier: 3
+    type: rss
+    url: "https://www.oschina.net/news/rss"
+    filter_keywords: true
+
+  - id: geekpark
+    name: 极客公园
+    lang: zh
+    tier: 3
+    type: rss
+    url: "https://www.geekpark.net/rss"
+    filter_keywords: true
+
+  - id: tmtpost
+    name: 钛媒体
+    lang: zh
+    tier: 3
+    type: rss
+    url: "https://www.tmtpost.com/rss.xml"
+    filter_keywords: true
+
+  - id: google_news_zh
+    name: Google News 中文
+    lang: zh
+    tier: 3
+    type: rss
+    url: "https://news.google.com/rss/search?q=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD+OR+%E5%A4%A7%E6%A8%A1%E5%9E%8B+OR+%E6%99%BA%E8%83%BD%E4%BD%93+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+    filter_keywords: true
+    max_per_source: 12
+    # Google News 中文会混入大量政务/高校/券商稿，按媒体名黑名单剔除
+    outlet_blacklist:
+      ["人民政府", "新闻网", "日报", "晚报", "电视台", "广播", "水务", "教育局",
+       "证券", "基金", "大学", "学院", "中学", "党建", "宣传", "文明网",
+       "法院", "检察", "公安", "消防", "融媒", "政务", "卫健委", "管委会",
+       "东方财富", "同花顺", "和讯", "每经", "经济网", "财经网", "新湖南",
+       "红网", "大众网", "齐鲁", "大河", "城市", "县", "区",
+       "人民网", "财经", "客户端", "频道", "融媒中心"]

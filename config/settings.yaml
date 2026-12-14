@@ -1,0 +1,96 @@
+# ── 站点 ─────────────────────────────────────────────
+site:
+  title: "Frank · AI 新闻"
+  subtitle: "每天 10 条中文 + 10 条英文 + 5 条 X 热点，人工筛过"
+  base_url: "https://ai-daily-2va.pages.dev"
+  author: "Frank"
+  timezone: "Asia/Shanghai"
+  timezone_offset: 8                      # 用于渲染"北京时间"
+  publish_hour: 7                        # 目标上线时刻（Asia/Shanghai）
+
+# ── 抓取 ─────────────────────────────────────────────
+collect:
+  window_hours: 36       # 只保留最近 N 小时内发布的条目
+  max_per_source: 30     # 每个源最多取多少条
+  timeout_seconds: 20
+  user_agent: "Mozilla/5.0 (compatible; ai-daily-digest/0.1; +https://example.pages.dev)"
+
+# ── 聚合与打分 ───────────────────────────────────────
+rank:
+  cluster_threshold: 0.45   # 标题相似度超过该值视为同一事件
+  tier_weight:
+    1: 3.0                  # 一手信息源
+    2: 1.6                  # 优质二手
+    3: 0.8                  # 泛资讯
+  cross_source_bonus: 2.5   # 每多一家独立媒体报道加分
+  recency_max: 2.0          # 越新加分越多（0~2）
+  engagement_max: 1.5       # HN/Reddit 热度加分上限
+  lang_keywords:            # 泛资讯源必须命中才保留
+    zh: ["AI", "人工智能", "大模型", "智能体", "算力", "芯片", "机器学习", "OpenAI", "英伟达", "Anthropic", "DeepSeek"]
+    en: ["AI", "artificial intelligence", "LLM", "model", "OpenAI", "Anthropic", "Google DeepMind", "Nvidia", "agent", "inference"]
+  # 合集类内容不进榜单（早报、盘点、周报……）
+  drop_title_patterns:
+    ["早报", "晚报", "午报", "今日报", "周报", "周刊", "日报", "快讯", "速览",
+     "盘点", "一览", "简报", "汇总", "合集", "播报", "要闻", "热点回顾",
+     "roundup", "weekly", "this week", "briefing", "news digest", "recap",
+     "融资", "完成 A 轮", "完成 B 轮", "完成 C 轮", "战略合作", "签署", "签约", "中标",
+     "揭牌", "发布会", "利润", "股价", "财报", "营收"]
+  # 标题里出现这些符号，多半是多条合并的合集稿（早报/日报），直接丢弃
+  drop_title_contains: ["；"]
+
+# ── 策展（LLM）────────────────────────────────────────
+# 未配置 API Key 时自动降级为"按分数取前 10"，管线依然能跑通
+llm:
+  enabled: true
+  base_url: "https://api.deepseek.com/v1"   # 任何 OpenAI 兼容端点
+  model: "deepseek-chat"
+  api_key_env: "DEEPSEEK_API_KEY"
+  temperature: 0.2
+  pick: 10                 # 每个语言选几条
+  candidates: 32           # 送给模型挑选的候选数（留足替补，便于同事件去重后补位）
+  enrich_bodies: true      # 抓原文正文再交给模型（RSS 描述经常是空的）
+  body_chars: 600          # 每篇取多少字正文
+  body_timeout: 8
+
+# ── 论文（HF Daily Papers + arXiv）─────────────
+papers:
+  enabled: true            # 2026-11 打开论文板块；条数沿用原配置（HF Daily + arXiv）
+  hf_limit: 30             # 社区每日论文
+  arxiv_limit: 20          # 最新提交补齐
+  candidates: 20           # 送模型挑选
+  pick: 5                  # 每天选几篇
+
+# ── 发布 ─────────────────────────────────────────────
+publish:
+  auto: true               # 生成后自动发布，不再需要人工敲命令
+  site_dir: "site"
+  data_dir: "data/daily"
+  # 方式 A：wrangler 直传（不需要 GitHub）
+  wrangler:
+    enabled: false
+    version: "4.152.0"     # 锁定版本，避免 @latest 上游断链
+    project: "ai-daily"
+    branch: "main"
+    # 非交互上传需 CLOUDFLARE_API_TOKEN；先在终端 wrangler login 则可留空
+  # 方式 B：git push 触发 Pages 自动构建
+  git_push: false
+  remote: "origin"
+  branch: "main"
+
+# ── 统计 ─────────────────────────────────────────────
+# Cloudflare Web Analytics：Dashboard → Web Analytics → Add a site → 拿到 token
+analytics:
+  cloudflare_token: ""   # 留空则不注入统计脚本；每个部署者填自己站点的 Cloudflare Web Analytics token
+  # Cloudflare 官方说明：无 cookie、不采集个人数据，仅统计 PV/UV/来源/路径
+
+# ── X热点（每日 5 条）──────────────────────────────
+# 晨间任务写入 data/xhot/YYYY-MM-DD.json 后由 publish 渲染 /x/
+# 抓取管线尚未接入；配额与落盘约定先定在这里，便于 07:00 例行任务挂钩
+xhot:
+  pick: 5                  # 每天热点条数（与中文/英文 llm.pick=10 并列）
+  data_dir: "data/xhot"    # 日详 JSON 目录
+  # 本站自有编辑标准（对外导语统一用「本站编辑标准」表述）：
+  # - 优先官方账号、评测机构（如 METR）一手，以及 SEC 等可核验数字
+  # - 按产品／基建／中文生态等分栏；条目写清发生了什么／为什么／原帖／核验／判断边界
+  # - 少放纯 vibe／二手解读作头条；editor_note_list 用「按本站编辑标准」表述
+  # TODO: 接入 X 检索/核验后，在 pipeline 增加 `xhot` 子命令，由 scripts/daily.sh 07:00 调用
