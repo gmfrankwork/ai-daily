@@ -4,11 +4,25 @@
 
 每日中英文 AI 热点榜单 + X 热点：机器采集、LLM 策展、静态发布到 Cloudflare Pages。
 
-参考站点：https://ai-daily-2va.pages.dev
+参考站点：https://frankaidaily.pages.dev
 
-![首页](docs/images/home.png)
+<img src="docs/images/home.png" alt="首页" width="100%">
+<p align="center">首页</p>
 
-![首页（窄屏）](docs/images/home-mobile.png)
+<table>
+<tr>
+<td width="49%" align="center" valign="top">
+<img src="docs/images/xhot.png" alt="X热点" width="100%">
+<br>
+X热点
+</td>
+<td width="49%" align="center" valign="top">
+<img src="docs/images/home-mobile.png" alt="手机版" width="100%">
+<br>
+手机版
+</td>
+</tr>
+</table>
 
 从安装到每天出刊、改稿和部署，见 [使用手册](docs/使用手册.md)。参与贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
