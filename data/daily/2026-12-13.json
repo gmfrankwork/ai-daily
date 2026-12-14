@@ -433,7 +433,5 @@
   "editor_note": "中英榜单今天几乎没有交集，中文侧被Claude新版本、Anthropic内部模型和OpenAI上市计划占满，英文侧则围绕OpenAI收入放缓和安全人士游说国会展开，同一家公司两边呈现出扩张与承压两种面貌。",
   "editor_note_auto": true,
   "candidate_count": 109,
-  "recurated": true,
-  "recurated_reason": "candidates filtered by URL/title against prior 10 issues before LLM curation; replaced zh GPT-6.3 Astra launch repeat (12-12), zh crypto recap repeat (12-09), zh Yang-Mills stale Nov-12 story, zh TIME/Model 7 title-only summaries (rewritten from full text), en Nano Banana 3 repeat (12-09), en OpenAI water/power follow-up of 12-10 story; replacements are LLM-written entries from the same filtered pool",
   "published_at": "2026-12-12T22:52:31.194391+00:00"
 }

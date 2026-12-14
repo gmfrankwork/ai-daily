@@ -62,15 +62,21 @@ uv sync
 cp .env.example .env     # 填入 DEEPSEEK_API_KEY；.env 已被 .gitignore 排除
 
 uv run python -m pipeline fetch                  # 只抓取，检查各新闻源健康度
-uv run python -m pipeline build                  # 抓取 → 打分 → 策展 → 生成草稿预览
-uv run python -m pipeline serve                  # 本地预览草稿（默认草稿目录）
-uv run python -m pipeline publish --no-push      # 发布草稿并构建 site/，不上传
+uv run python -m pipeline build                  # 抓取 → 打分 → 策展；条数足够时标为已发布并构建 site/
 uv run python -m pipeline serve --published      # 本地预览已构建的站点
+uv run python -m pipeline publish --no-push      # 用已有数据构建 site/，不上传
 ```
 
-- `build --date YYYY-MM-DD` 指定日期；`build --force` 覆盖已发布的同日期草稿。
-- `build --publish` 生成后直接构建并上传（适合定时任务）。
-- `publish` 默认会要求确认，`--yes` 跳过确认；`--no-push` 只构建不部署。
+当前 `config/settings.yaml` 里 `publish.auto: true`。因此普通的 `build` 在条数足够时（中文、英文都不少于 5 条），会直接把这一天标成已发布，并重建 `site/`。它不会上传，除非 `publish.wrangler.enabled` 为 `true`（默认 `false`）。`build --publish` 的效果相同：生成后直接构建站点；上传同样只在 wrangler 开启时发生，并且 `build` 不会处理 `publish.git_push`。
+
+如果想先审稿再发布，把 `publish.auto` 改成 `false`。这时 `build` 只写出草稿，并生成预览 `site/_draft/preview.html`，`serve` 预览的就是这份草稿：
+
+```bash
+uv run python -m pipeline serve                  # 本地预览 site/_draft/preview.html
+```
+
+- `build --date YYYY-MM-DD` 指定日期；`build --force` 覆盖已发布的同日期数据。
+- `publish` 默认会要求确认，`--yes` 跳过确认；`--no-push` 只构建不部署。`publish` 在 `publish.wrangler.enabled` 为 `true` 时上传；否则若 `publish.git_push` 为 `true` 且未加 `--no-push`，则推送 git。`build` 不会推送。
 - 没有配置 `DEEPSEEK_API_KEY` 时自动降级为「按分数取前 10」，管线仍能跑通。
 
 ---
@@ -99,7 +105,11 @@ wrangler 版本锁定在 `publish.wrangler.version`，避免 `@latest` 上游依
 ### B. GitHub + Pages 自动构建
 
 1. 推送仓库，Pages → Connect to Git，构建命令留空，输出目录 `site`。
-2. `publish.git_push: true`，之后每次 `publish` 推送即触发部署。
+2. `publish.git_push: true`，之后 `publish`（未加 `--no-push`，且 `publish.wrangler.enabled` 仍为 `false`）会提交并推送，由 Pages 构建。`build` 不会处理 `git_push`。
+
+注意：`site/` 默认不入库。如果走 GitHub 自动构建，需要让仓库里有构建产物，否则 Pages 没有可发布的文件。更省事的是用上面的 wrangler 直传。
+
+不要把这个仓库接到正在对外提供内容的 Pages 项目上，避免旧构建覆盖线上内容。
 
 部署前把 `config/settings.yaml` 里的 `site.title`、`site.author`、`site.base_url` 改成你自己的站名和域名。
 

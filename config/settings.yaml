@@ -1,9 +1,9 @@
 # ── 站点 ─────────────────────────────────────────────
 site:
-  title: "Frank · AI 新闻"
-  subtitle: "每天 10 条中文 + 10 条英文 + 5 条 X 热点，人工筛过"
-  base_url: "https://ai-daily-2va.pages.dev"
-  author: "Frank"
+  title: "AI Daily"
+  subtitle: "每天 10 条中文 + 10 条英文 + 若干组 X 热点，人工筛过"
+  base_url: "https://example.pages.dev"
+  author: ""                          # 可留空；页面模板不读取作者名
   timezone: "Asia/Shanghai"
   timezone_offset: 8                      # 用于渲染"北京时间"
   publish_hour: 7                        # 目标上线时刻（Asia/Shanghai）
@@ -69,7 +69,7 @@ publish:
   wrangler:
     enabled: false
     version: "4.152.0"     # 锁定版本，避免 @latest 上游断链
-    project: "ai-daily"
+    project: "your-pages-project"
     branch: "main"
     # 非交互上传需 CLOUDFLARE_API_TOKEN；先在终端 wrangler login 则可留空
   # 方式 B：git push 触发 Pages 自动构建
@@ -83,11 +83,12 @@ analytics:
   cloudflare_token: ""   # 留空则不注入统计脚本；每个部署者填自己站点的 Cloudflare Web Analytics token
   # Cloudflare 官方说明：无 cookie、不采集个人数据，仅统计 PV/UV/来源/路径
 
-# ── X热点（每日 5 条）──────────────────────────────
+# ── X热点（若干组）──────────────────────────────
 # 晨间任务写入 data/xhot/YYYY-MM-DD.json 后由 publish 渲染 /x/
-# 抓取管线尚未接入；配额与落盘约定先定在这里，便于 07:00 例行任务挂钩
+# 抓取管线尚未接入；落盘目录约定先定在这里，便于 07:00 例行任务挂钩
+# 一期是若干组（常见 6–10），条数以当天 JSON 的分组为准
 xhot:
-  pick: 5                  # 每天热点条数（与中文/英文 llm.pick=10 并列）
+  # pick 未被管线读取，不要在这里写固定条数
   data_dir: "data/xhot"    # 日详 JSON 目录
   # 本站自有编辑标准（对外导语统一用「本站编辑标准」表述）：
   # - 优先官方账号、评测机构（如 METR）一手，以及 SEC 等可核验数字

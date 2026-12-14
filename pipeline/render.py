@@ -47,7 +47,7 @@ WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"
 def load_xhot(settings) -> list:
     """Load X热点简报 from data/xhot/*.json (newest first).
 
-    产品配额（见 config/settings.yaml）：中文 10 + 英文 10 + X热点 5；
+    产品构成：中文 10 + 英文 10（见 llm.pick）+ X热点若干组（条数以当天 JSON 为准，不读配置里的固定条数）；
     目标每天 07:00 Asia/Shanghai 由 scripts/daily.sh 发布。X 抓取钩子待接。
     """
     xdir = config.ROOT / "data" / "xhot"

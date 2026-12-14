@@ -62,15 +62,21 @@ uv sync
 cp .env.example .env     # Fill in DEEPSEEK_API_KEY; .env is excluded by .gitignore
 
 uv run python -m pipeline fetch                  # Fetch only, to check source health
-uv run python -m pipeline build                  # Fetch → score → curate → write a draft preview
-uv run python -m pipeline serve                  # Preview the draft locally (draft directory by default)
-uv run python -m pipeline publish --no-push      # Publish the draft and build site/, without uploading
+uv run python -m pipeline build                  # Fetch → score → curate; with enough items, mark the day published and build site/
 uv run python -m pipeline serve --published      # Preview the built site locally
+uv run python -m pipeline publish --no-push      # Build site/ from existing data, without uploading
 ```
 
-- `build --date YYYY-MM-DD` sets the date; `build --force` overwrites a draft for a date that is already published.
-- `build --publish` builds and uploads right after generating the issue (suited to scheduled jobs).
-- `publish` asks for confirmation by default; `--yes` skips it. `--no-push` builds only and does not deploy.
+`config/settings.yaml` sets `publish.auto: true`. A plain `build` therefore marks the day published and rebuilds `site/` when there are enough items (at least 5 Chinese and 5 English). It does not upload unless `publish.wrangler.enabled` is `true` (the default is `false`). `build --publish` does the same: it builds the site after generating the issue. Upload still happens only when wrangler is enabled, and `build` does not handle `publish.git_push`.
+
+To review a draft before publishing, set `publish.auto` to `false`. `build` then writes only a draft and the preview `site/_draft/preview.html`, which `serve` shows:
+
+```bash
+uv run python -m pipeline serve                  # Preview site/_draft/preview.html locally
+```
+
+- `build --date YYYY-MM-DD` sets the date; `build --force` overwrites data for a date that is already published.
+- `publish` asks for confirmation by default; `--yes` skips it. `--no-push` builds only and does not deploy. `publish` uploads when `publish.wrangler.enabled` is `true`; otherwise, if `publish.git_push` is `true` and `--no-push` is not set, it pushes git. `build` does not push.
 - Without `DEEPSEEK_API_KEY`, curation falls back to the top 10 by score, and the pipeline still runs.
 
 ---
@@ -99,7 +105,11 @@ The wrangler version is pinned in `publish.wrangler.version`, so an upstream cha
 ### B. GitHub + Pages automatic builds
 
 1. Push the repository. In Pages → Connect to Git, leave the build command empty and set the output directory to `site`.
-2. Set `publish.git_push: true`. After that, each `publish` push triggers a deployment.
+2. Set `publish.git_push: true`. After that, `publish` (without `--no-push`, and while `publish.wrangler.enabled` is still `false`) commits and pushes, and Pages builds from that push. `build` does not handle `git_push`.
+
+Note: `site/` is not committed by default. If you use the GitHub build, the repository has to contain the build output, or Pages has nothing to publish. Direct upload with wrangler (above) is simpler.
+
+Do not connect this repository to a Pages project that is already serving a live site. An older build can overwrite what is online.
 
 Before deploying, change `site.title`, `site.author`, and `site.base_url` in `config/settings.yaml` to your own site name and domain.
 
