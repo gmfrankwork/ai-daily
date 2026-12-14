@@ -1,3 +1,5 @@
+[中文](README.md) | [English](README.en.md)
+
 # AI 日报
 
 每日中英文 AI 热点榜单 + X 热点：机器采集、LLM 策展、静态发布到 Cloudflare Pages。
