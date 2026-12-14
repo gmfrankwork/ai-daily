@@ -11,12 +11,12 @@ Reference site: https://frankaidaily.pages.dev
 
 <table>
 <tr>
-<td width="49%" align="center" valign="top">
+<td width="50%" align="center" valign="top">
 <img src="docs/images/xhot.png" alt="X Hot Topics" width="100%">
 <br>
 X Hot Topics
 </td>
-<td width="49%" align="center" valign="top">
+<td width="50%" align="center" valign="top">
 <img src="docs/images/home-mobile.png" alt="Mobile" width="100%">
 <br>
 Mobile
