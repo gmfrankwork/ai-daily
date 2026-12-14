@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ brief.title }} — {{ brief.date }}{% endblock %}
+{% block content %}
+<div class="with-side">
+{% include "_x_rail.html" %}
+<div class="with-side-main">
+
+<p class="x-back-row"><a class="x-back" href="{{ root }}x.html">← X热点</a></p>
+
+<section class="hero x-report-hero">
+  <h1>{{ brief.title }}</h1>
+  <div class="x-facts" aria-label="本期信息">
+    <span class="x-fact"><span class="x-fact__label">日期</span>{{ brief.date }} · {{ weekday }}</span>
+    {% if brief.window %}<span class="x-fact"><span class="x-fact__label">时间窗口</span>{{ brief.window }}</span>{% endif %}
+    {% if brief.coverage %}<span class="x-fact"><span class="x-fact__label">覆盖</span>{{ brief.coverage }}</span>{% endif %}
+    <span class="x-fact"><span class="x-fact__label">热点</span>{{ stories|length }} 条</span>
+  </div>
+  {% if brief.summary %}<p class="lede">{{ brief.summary }}</p>{% endif %}
+</section>
+
+{% if sections %}
+{% set ns = namespace(idx=0) %}
+{% for sec in sections %}
+<section class="x-section" id="sec-{{ sec.id or loop.index }}">
+  <h2 class="x-section__title">{{ loop.index }}. {{ sec.title }}</h2>
+  {% for s in sec.stories or [] %}
+  {% set ns.idx = ns.idx + 1 %}
+  <article class="x-story" id="{{ s.id }}">
+    <h3>{{ ns.idx }}. {{ s.title }}</h3>
+    {% if s.what %}<p><strong>发生了什么：</strong>{{ s.what }}</p>{% endif %}
+    {% if s.why %}<p><strong>为什么值得关注：</strong>{{ s.why }}</p>{% endif %}
+    {% if s.posts %}
+    <p><strong>核心 X 原帖：</strong>
+      {% for p in s.posts %}
+        {% set href = p.url if p.url else ('https://x.com/' ~ (p.handle or '')|replace('@','') if p.handle else none) %}
+        <span class="x-post">{% if href %}<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ p.label or p.handle }}</a>{% else %}{{ p.label or p.handle }}{% endif %}{% if p.time %}（{{ p.time }}{% if p.views %}，{{ p.views }}浏览{% endif %}{% if p.likes %}、{{ p.likes }}赞{% endif %}{% if p.bookmarks %}、{{ p.bookmarks }}收藏{% endif %}{% if p.replies %}、{{ p.replies }}回复{% endif %}）{% elif p.views or p.likes %}（{% if p.views %}{{ p.views }}浏览{% endif %}{% if p.likes %}{% if p.views %}、{% endif %}{{ p.likes }}赞{% endif %}）{% endif %}{% if not loop.last %}；{% endif %}</span>
+      {% endfor %}
+    </p>
+    {% endif %}
+    {% if s.verify %}<p><strong>核验：</strong>{{ s.verify }}</p>{% endif %}
+    {% if s.judgment %}<p><strong>判断：</strong>{{ s.judgment }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+{% else %}
+{% for s in stories %}
+<article class="x-story" id="{{ s.id }}">
+  <h3>{{ loop.index }}. {{ s.title }}</h3>
+  {% if s.what %}<p><strong>发生了什么：</strong>{{ s.what }}</p>{% endif %}
+  {% if s.why %}<p><strong>为什么值得关注：</strong>{{ s.why }}</p>{% endif %}
+  {% if s.posts %}
+  <p><strong>核心 X 原帖：</strong>
+    {% for p in s.posts %}
+      {% set href = p.url if p.url else ('https://x.com/' ~ (p.handle or '')|replace('@','') if p.handle else none) %}
+      <span class="x-post">{% if href %}<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ p.label or p.handle }}</a>{% else %}{{ p.label or p.handle }}{% endif %}{% if p.time %}（{{ p.time }}{% if p.views %}，{{ p.views }}浏览{% endif %}{% if p.likes %}、{{ p.likes }}赞{% endif %}{% if p.bookmarks %}、{{ p.bookmarks }}收藏{% endif %}{% if p.replies %}、{{ p.replies }}回复{% endif %}）{% elif p.views or p.likes %}（{% if p.views %}{{ p.views }}浏览{% endif %}{% if p.likes %}{% if p.views %}、{% endif %}{{ p.likes }}赞{% endif %}）{% endif %}{% if not loop.last %}；{% endif %}</span>
+    {% endfor %}
+  </p>
+  {% endif %}
+  {% if s.verify %}<p><strong>核验：</strong>{{ s.verify }}</p>{% endif %}
+  {% if s.judgment %}<p><strong>判断：</strong>{{ s.judgment }}</p>{% endif %}
+</article>
+{% endfor %}
+{% endif %}
+
+{% if brief.others %}
+<h3 class="x-others-title" id="others">其他</h3>
+<ul class="x-others">
+{% for o in brief.others %}
+  <li>{% if o.label %}<span class="x-label">{{ o.label }}</span>：{% endif %}{{ o.text }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+</div><!-- /with-side-main -->
+{% include "_toc.html" %}
+</div><!-- /with-side -->
+{% endblock %}

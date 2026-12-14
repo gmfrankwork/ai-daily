@@ -1,0 +1,17 @@
+<aside class="date-rail" aria-label="日期导航">
+  <div class="rail-block">
+    <p class="rail-title">日期</p>
+    <ul class="rail-dates">
+      {% for d in date_list %}
+      <li{% if d.date == day.date %} class="current"{% endif %}>
+        <a title="{{ d.date }} · {{ d.count }} 条 · {{ d.top }}"{% if d.date != day.date %}
+           href="{{ root }}d/{{ d.date }}{{ suffix }}.html"{% endif %}>
+          <span class="rail-date">{{ d.date[5:] }}</span>
+          <span class="rail-meta">{{ d.weekday }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="rail-all" href="{{ root }}archive.html">全部期次 →</a>
+  </div>
+</aside>

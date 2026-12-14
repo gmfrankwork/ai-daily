@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}{{ day.date }} AI 日报 — {{ site.title }}{% endblock %}
+
+{% macro item_row(it) %}
+<li id="item-{{ it.rank }}" data-rank="{{ it.rank }}">
+  <details class="item">
+    <summary>
+      <span class="item-title">{{ it.title }}</span>
+      <span class="item-line">
+        {% if it.summary %}<span class="item-summary">{{ it.summary }}</span>{% endif %}
+      </span>
+      <span class="item-meta">
+        <span class="src">{{ it.source }}</span>
+        {% if it.kind %}<span class="kind">{{ it.kind }}</span>{% endif %}
+        {% if it.cross_count and it.cross_count > 1 %}<span class="dup">{{ it.cross_count }} 家报道</span>{% endif %}
+        <span class="item-hint">展开</span>
+        <span class="item-toggle" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="item-detail">
+      {% if it.points %}
+      <div class="item-points">
+        <p class="points-note">核心要点 · 据{{ it.source }}</p>
+        <ul>
+          {% for p in it.points %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% elif it.digest %}
+      <p class="item-digest"><span class="digest-note">据{{ it.source }}报道</span>{{ it.digest }}</p>
+      {% endif %}
+      {% if it.why %}<p class="lead-why">{{ it.why }}</p>{% endif %}
+      {% if it.dup_links %}
+      <p class="item-also">同一事件的其他报道：
+        {% for l in it.dup_links %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.source }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+      </p>
+      {% endif %}
+      <p class="item-actions">
+        <a class="btn" href="{{ it.url }}" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+        <button class="copy-link" type="button" data-anchor="item-{{ it.rank }}">复制链接</button>
+      </p>
+    </div>
+  </details>
+</li>
+{% endmacro %}
+
+{% block content %}
+<div class="with-side">
+{% include "_rail.html" %}
+<div class="with-side-main">
+<section class="hero">
+  <h1 class="date">{{ day.date }}<span class="dot">·</span><span class="wd">{{ weekday }}</span></h1>
+  {% if not draft %}
+  <p class="meta">
+    {% if only == 'zh' %}中文 {{ day.zh|length }} 条
+    {% elif only == 'en' %}English {{ day.en|length }} picks
+    {% else %}中文 {{ day.zh|length }} 条 · 英文 {{ day.en|length }} 条{% endif %}
+    {% if only %}· <a href="{{ root }}d/{{ day.date }}.html">看中英对照</a>
+    {% elif not is_index %}· <a href="{{ root }}index.html">最新一期</a>{% endif %}
+    · <button class="share-btn" type="button" data-title="{{ day.date }} {{ site.title }}">分享</button>
+  </p>
+  {% endif %}
+</section>
+
+{% if day.editor_note %}
+<p class="editor-note">
+  <span class="note-label">编辑导语</span>{{ day.editor_note }}
+</p>
+{% endif %}
+
+{% if lead %}
+<article class="lead" id="item-{{ lead.rank }}">
+  <p class="lead-label">{% if only == 'en' %}Top story{% else %}今日头条{% endif %}</p>
+  <h2 class="lead-title">{{ lead.title }}</h2>
+  {% if lead.summary %}<p class="lead-summary">{{ lead.summary }}</p>{% endif %}
+  {% if lead.why %}<p class="lead-why">{{ lead.why }}</p>{% endif %}
+  <p class="item-meta">
+    <span class="src">{{ lead.source }}</span>
+    {% if lead.cross_count and lead.cross_count > 1 %}<span class="dup">{{ lead.cross_count }} 家报道</span>{% endif %}
+    <a class="btn btn-sm" href="{{ lead.url }}" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </p>
+</article>
+{% endif %}
+
+<div class="columns{% if only %} single{% endif %}">
+  {% if only != 'en' %}
+  <section class="col">
+    <h2 class="col-title">中文热点<span class="col-hint">点标题展开要点</span></h2>
+    <ol class="rank-list compact">
+      {% for it in rest_zh %}{{ item_row(it) }}{% else %}
+      <li class="empty">今日暂无条目</li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% if only != 'zh' %}
+  <section class="col">
+    <h2 class="col-title">English Picks<span class="col-hint">tap a headline to expand</span></h2>
+    <ol class="rank-list compact">
+      {% for it in rest_en %}{{ item_row(it) }}{% else %}
+      <li class="empty">今日暂无条目</li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+
+{% if day.contrast %}
+<section class="contrast">
+  <h2 class="contrast-title">同一件事，两种讲法</h2>
+  {% for p in day.contrast %}
+  <div class="contrast-item">
+    <div class="contrast-side" data-cat="zh">
+      <p class="contrast-label">中文侧 · {{ p.zh.source }}</p>
+      <a class="contrast-head" href="{{ p.zh.url }}" target="_blank" rel="noopener noreferrer">{{ p.zh.title }}</a>
+      <p class="contrast-view">{{ p.zh_view }}</p>
+    </div>
+    <div class="contrast-side" data-cat="en">
+      <p class="contrast-label">英文侧 · {{ p.en.source }}</p>
+      <a class="contrast-head" href="{{ p.en.url }}" target="_blank" rel="noopener noreferrer">{{ p.en.title }}</a>
+      <p class="contrast-view">{{ p.en_view }}</p>
+    </div>
+    {% if p.insight %}<p class="contrast-insight">{{ p.insight }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if mode_note %}<p class="notice">{{ mode_note }}</p>{% endif %}
+
+{% if only == 'zh' %}
+<a class="continue" href="{{ root }}d/{{ day.date }}-en.html">
+  <span class="continue-label">看完中文了？</span>
+  <span class="continue-next">继续读今天的 10 条英文 →</span>
+</a>
+{% elif only == 'en' %}
+<a class="continue" href="{{ root }}d/{{ day.date }}-zh.html">
+  <span class="continue-label">Done with English?</span>
+  <span class="continue-next">去看今天的 10 条中文 →</span>
+</a>
+{% else %}
+<div class="continue-pair">
+  <a class="continue" href="{{ root }}d/{{ day.date }}-zh.html">
+    <span class="continue-label">只想看中文</span>
+    <span class="continue-next">10 条中文热点 →</span>
+  </a>
+  <a class="continue" href="{{ root }}d/{{ day.date }}-en.html">
+    <span class="continue-label">只想看英文</span>
+    <span class="continue-next">10 English picks →</span>
+  </a>
+</div>
+{% endif %}
+
+{% if nav.older or nav.newer %}
+<nav class="daynav">
+  <div class="daynav-side">
+    {% if nav.older %}<a href="{{ root }}d/{{ nav.older }}{{ suffix }}.html">← {{ nav.older }}</a>{% endif %}
+  </div>
+  <a class="daynav-all" href="{{ root }}archive.html">全部期次</a>
+  <div class="daynav-side daynav-right">
+    {% if nav.newer %}<a href="{{ root }}d/{{ nav.newer }}{{ suffix }}.html">{{ nav.newer }} →</a>{% endif %}
+  </div>
+</nav>
+{% endif %}
+
+<p class="to-top"><a href="#">↑ 回到顶部</a></p>
+</div><!-- /with-side-main -->
+{% include "_toc.html" %}
+</div><!-- /with-side -->
+
+{% if is_index and recent|length > 1 %}
+<section class="recent">
+  <h2 class="col-title">最近几期</h2>
+  <ul class="recent-list">
+    {% for d in recent[1:] %}
+    <li>
+      <a href="{{ root }}d/{{ d.date }}.html">{{ d.date }}</a>
+      <span class="recent-top">{{ (d.zh or d.en or [{}])[0].title }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

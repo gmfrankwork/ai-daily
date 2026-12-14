@@ -1,0 +1,484 @@
+{
+  "date": "2026-12-14",
+  "status": "published",
+  "generated_at": "2026-12-13T22:47:35.806615+00:00",
+  "mode": "llm",
+  "zh": [
+    {
+      "rank": 1,
+      "title": "升级版黎曼猜想被AI证明！OpenAI连甩12篇论文攻向数学圣杯，MIT数学家火速核验",
+      "url": "https://zhidx.com/p/619812.html",
+      "source": "智东西",
+      "dup_sources": [
+        "智东西"
+      ],
+      "cross_count": 1,
+      "kind": "技术文章",
+      "summary": "OpenAI 在 GitHub 公开 12 篇由未公开内部模型写出的数学手稿及配套 Lean 形式化，声称证明扩展黎曼猜想、abc 猜想、Schanuel 猜想等。MIT 数学家 Andrew Sutherland 随后公布独立复核：扩展黎曼猜想相关检查全部通过，abc 猜想 4 个挑战中 3 个通过、1 个因技术性原因未过；他提醒，检查的是形式化命题，是否等同论文声称仍需数学家判断。",
+      "why": "AI 攻入数学最硬核领域，证明可信度待学界检验",
+      "score": 2.38,
+      "llm": true,
+      "points": [
+        "完整文本尚未正式对外，框架来自官方通稿与外媒Semafor披露"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "迈阿密特习会在即 中美人工智能对话据报陷入停滞",
+      "url": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxNU1VpeDBiWkJEWkROc2lvOTRQTE1IeXBMSlI2bHJCbHFZSzNJMEdSck54OFYteE5Zdy1aQVdfZmdFWmliV3F1aEwzQi1tQUdkZWlCdm5vdy1FNE1RdUFfWFJZdVpmMkh4Tl9qWk5CbEFnekNuMHBzemF1MG5nNU1obFRrdXh3Q1BRZElUb1dJeFB4ZUd1OEpzMXFEY21QMFdOTnd5a2lpWGJCaWVZNGxvZ2I2Vk1jZmVET3NhQnJGV0Njc2J2UEJ2SWdBcmQ3RER1X1VJRUhmQ3JtMVhrUUM1VGNaNmJPYm9mMEdxckpvc3k3UDM2MXJGTnE3cnY2MjVzR2ZSN0NpOC0xMFpidXdSYmJtNS1TaXQ0RzFCNTd5anR6bzFOMEN1S0VOeDhJRHBmOXphQVlFbm9UZ0hVTnNIaHpxLVNTb1d6MGY4Mzh6b0lLZG1JRXZGRC1RWDNWLWtfWFBac3lQRE8?oc=5",
+      "source": "RFI",
+      "dup_sources": [
+        "RFI"
+      ],
+      "cross_count": 1,
+      "kind": "政策监管",
+      "summary": "据英国《金融时报》援引三名知情人士报道，中美原计划作为迈阿密 G20 峰会一部分举行的正式 AI 对话陷入停滞；另有知情人士称，上月深圳 APEC 会议前原定的一轮 AI 对话也未能举行。报道称，美国限制远程使用先进芯片的新规等因素使对话面临更多阻碍。",
+      "why": "中美 AI 高层沟通受阻，影响跨境技术合作预期",
+      "score": 2.43,
+      "llm": true
+    },
+    {
+      "rank": 3,
+      "title": "Meta不再执着造一个“万物原点”？",
+      "url": "https://www.tmtpost.com/8238644.html",
+      "source": "钛媒体",
+      "dup_sources": [
+        "钛媒体"
+      ],
+      "cross_count": 1,
+      "kind": "产品发布",
+      "summary": "Meta CTO 博斯沃思在彭博播客中表示，Muse 智能体是整个生态的核心，用户应以自己方便的方式与它互动，未来不会局限于单一设备；被问及是否做手机时他称“会考虑”。同期售价 299 美元、配 2 英寸 OLED 触屏的 Muse Charm 在美国开售。",
+      "why": "Meta 放弃单一终端路线，转向智能体多设备矩阵",
+      "score": 2.02,
+      "llm": true,
+      "points": [
+        "博斯沃思称Muse为生态核心，未来不局限单一设备，做手机仅表示会考虑",
+        "Anthropic同步为iPhone版Claude加入Apple Watch支持"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "CircleCI 扩展智能测试能力，降低 CICD 成本、加速 AI 驱动开发",
+      "url": "https://www.infoq.cn/article/q3t1Hl9l6I6jbFSPvClt",
+      "source": "InfoQ 中文",
+      "dup_sources": [
+        "InfoQ 中文"
+      ],
+      "cross_count": 1,
+      "kind": "产品发布",
+      "summary": "CircleCI 扩展 Smarter Testing 智能测试能力，新增按每轮测试自动分配机器数量的 Dynamic Parallelism，以及基于变更影响分析挑选相关测试的 Intelligent Test Selection，以应对 AI 编程智能体带来的测试耗时与成本上升；测试可能占到 CI/CD 流水线执行时间的一半。",
+      "why": "AI 写代码提速后，测试环节成为交付新瓶颈",
+      "score": 2.95,
+      "llm": true
+    },
+    {
+      "rank": 5,
+      "title": "再见，TensorFlow！谷歌官宣：不再增加任何新功能",
+      "url": "https://aiera.com.cn/asi-post.html?id=127696",
+      "source": "新智元",
+      "dup_sources": [
+        "新智元"
+      ],
+      "cross_count": 1,
+      "kind": "产品发布",
+      "summary": "谷歌发布 TensorFlow 2.22，公告明确该版本起只修复严重 bug、更新依赖，不再增加任何新功能，并建议新的生成式 AI 项目改用 Keras 3、JAX 或能在自家 TPU 上跑 PyTorch 的 TorchTPU。",
+      "why": "深度学习框架格局正式定局，存量项目面临迁移",
+      "score": 3.85,
+      "llm": true,
+      "points": [
+        "2.22 起只修严重 bug 与依赖更新，安全补丁和 Python 适配仍按需发布",
+        "TensorBoard 已移出默认安装包，老项目升级需单独装包否则报错"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "MiniMax还有高手！内部模型MIM，今起向科研机构分级开放",
+      "url": "https://www.qbitai.com/2026/12/516558.html",
+      "source": "量子位",
+      "dup_sources": [
+        "量子位"
+      ],
+      "cross_count": 1,
+      "kind": "模型发布",
+      "summary": "MiniMax 开启内部模型 MIM 的小范围内测，仅向受信任的科研机构和企业开放：公开版 M4 面向大众，部分前沿科研能力定向开放。官方披露 MIM 在密码学领域解出 55 个此前无公开解的国际挑战实例，部分任务求解速度较已有方案最高提升超 4 万倍，并称不影响 AES、RSA 等现行主流密码标准。",
+      "why": "国产模型前沿科研能力与安全分级发布的新样本",
+      "score": 3.0,
+      "llm": true,
+      "points": [
+        "MIM 在 TII McEliece 挑战中把方程组规模最高压缩 6.59 倍，累计解 94 例",
+        "单台 64 核 CPU 服务器实测求解速度较已有研究提升 6180 至 43400 倍",
+        "分级发布：M4 面向公众，前沿科研能力经 MIM 定向开放给受信任机构"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜",
+      "url": "https://www.qbitai.com/2026/12/516571.html",
+      "source": "量子位",
+      "dup_sources": [
+        "量子位"
+      ],
+      "cross_count": 1,
+      "kind": "模型发布",
+      "summary": "商汤开源实时交互数字人生成模型 SenseNova Realita 并上线配套 API，可做到 24fps 实时视频生成，动作指令最快每 0.7 秒更新一次；长时测试中仅开场初始化一次，就能连续稳定生成超 24 小时，人物长相、穿着与背景保持一致。",
+      "why": "实时可交互视频生成落地直播等场景",
+      "score": 3.0,
+      "llm": true,
+      "points": [
+        "API 分 Global Prompt 设定画面与 Motion Prompt 下发动作两类输入"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "Anthropic联创分给下一代：近2000万美国儿童每人一股！马斯克秒赞",
+      "url": "https://aiera.com.cn/asi-post.html?id=127766",
+      "source": "新智元",
+      "dup_sources": [
+        "新智元"
+      ],
+      "cross_count": 1,
+      "kind": "其他",
+      "summary": "Anthropic 联合创始人 Tom Brown 宣布与妻子把个人持有的公司股份捐给近 2000 万名 2022 至 2026 年出生的美国儿童，每人一股，通过美国联邦儿童投资账户发放，按当日收盘价折算总额约 24 亿美元。",
+      "why": "头部 AI 公司股权分配引发社会讨论",
+      "score": 3.85,
+      "llm": true,
+      "points": [
+        "股份按 Anthropic 当日收盘价约 121.64 美元折算，每股约合 811 元人民币",
+        "发放渠道为今年 7 月上线的联邦儿童投资账户 Trump Accounts",
+        "此前戴尔夫妇承诺 62.5 亿美元、马斯克宣布 SpaceX 与个人各捐一股"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Azure HorizonDB 正式上线，内置向量检索与 AI 能力的 PostgreSQL 数据库",
+      "url": "https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj",
+      "source": "InfoQ 中文",
+      "dup_sources": [
+        "InfoQ 中文"
+      ],
+      "cross_count": 1,
+      "kind": "产品发布",
+      "summary": "微软 Azure HorizonDB 正式商用，这是一款托管的 PostgreSQL 兼容数据库，采用计算存储分离架构，在引擎内直接提供向量搜索、混合检索和模型调用。微软称其 OLTP 性能最高达自建 PostgreSQL 的 8 倍，提交延迟低于 1 毫秒，已在 13 个区域上线。",
+      "why": "AI 应用后端可直接在数据库内做向量检索",
+      "score": 2.89,
+      "llm": true,
+      "points": [
+        "数据库即日志设计：计算节点只写 WAL，存储节点据日志重建数据页",
+        "每集群 1 写节点加最多 15 读节点，每 vCore 配 8 GB 内存与 32 GB NVMe"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "2026年度AI十大趋势发布｜量子位智库",
+      "url": "https://www.qbitai.com/2026/12/516918.html",
+      "source": "量子位",
+      "dup_sources": [
+        "量子位"
+      ],
+      "cross_count": 1,
+      "kind": "行业数据",
+      "summary": "量子位智库在 MEET2027 智能未来大会上发布《2026年度AI十大趋势报告》，认为 AI 正从单一模型的能力突破转向技术与产业体系的协同进化，列出 AI 自我进化、世界模型、AI 参与原创科研、物理 AI 落地等方向；报告引用测算称 Claude 在人类监督下主导的 AI 研发比例从 2 月不足 1% 升至 8 月的 26%。",
+      "why": "为从业者提供年度趋势判断框架",
+      "score": 3.0,
+      "llm": true,
+      "points": [
+        "Claude在人类监督下主导AI研发比例从2月不足1%升至8月26%",
+        "ARC-AGI-3前沿模型3月得分近0，11月GPT-6.2 Astra借助Harness达100%"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "rank": 1,
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast",
+      "source": "Simon Willison",
+      "dup_sources": [
+        "Simon Willison"
+      ],
+      "cross_count": 1,
+      "kind": "模型发布",
+      "summary": "OpenAI 的新模型 GPT-6.3 Astra 正式开放约 48 小时后，用户发现它最突出的能力是生成 2D 和 3D 动画与建模：只要给一句文字描述，它就能直接产出可用的动画和三维模型。开发者 Simon Willison 亲自用手机端 ChatGPT 测试，并拆解了它实现这些效果的方式。",
+      "why": "头部模型新能力曝光，直接影响动画与 3D 建模从业者",
+      "score": 3.58,
+      "llm": true,
+      "points": [
+        "Simon Willison tested via the ChatGPT iOS app in a fresh \"Work\" session using GPT-6.3 Astra Ult",
+        "Astra was generally available roughly 48 hours before these tests, and Willison reports it can ",
+        "Willison's write-up shares his own experiments and digs into how the model achieved the animati"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Claude users’ biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety",
+      "source": "TechCrunch AI",
+      "dup_sources": [
+        "TechCrunch AI"
+      ],
+      "cross_count": 1,
+      "kind": "行业数据",
+      "summary": "Anthropic 公布一项覆盖 490,074 名 Claude 与 Claude Code 用户的调查，称这是史上规模最大的定性研究。结果显示用户最强烈的诉求是 AI 安全。但样本仅来自自家用户群，Anthropic 也承认结果未必能代表普通大众。",
+      "why": "头部 AI 公司用户调研，反映真实用户对安全的优先级",
+      "score": 4.83,
+      "llm": true,
+      "points": [
+        "Anthropic surveyed 490,074 Claude and Claude Code users about how AI has affected their lives a",
+        "Anthropic acknowledged the results likely aren't representative of the general population becau"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "source": "OpenAI",
+      "dup_sources": [
+        "OpenAI"
+      ],
+      "cross_count": 1,
+      "kind": "技术文章",
+      "summary": "OpenAI 披露与马自达的合作：其工程师与马自达的空气动力学和碰撞安全团队一起，用 AI 智能体在仿真中设计碰撞吸能部件、改进空气动力学表现。这是把模型能力落到实体工程设计的案例分享。",
+      "why": "展示 AI 进入汽车工程仿真，影响制造业研发方式",
+      "score": 3.0,
+      "llm": true,
+      "points": [
+        "OpenAI's Forward Deployed Engineers worked alongside Mazda's aerodynamics and crash safety team",
+        "With the crash safety team, the collaboration set out to design a crash can, a component sittin"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models",
+      "source": "Hacker News",
+      "dup_sources": [
+        "Hacker News"
+      ],
+      "cross_count": 1,
+      "kind": "技术文章",
+      "summary": "安全研究者李旭生发布文章称，他开发的 AI 智能体在公开的显示器固件更新中找到了 HDCP 2.x 接收端证书和私钥，这些密钥覆盖 12 个接收端身份，涉及三星、LG、华硕等厂商最多 303 个显示器型号；他还搭建 FPGA 接收器，成功截获并录制了 4K Netflix 播放内容。",
+      "why": "内容保护密钥泄露，影响数百万显示器用户和流媒体版权方。",
+      "score": 4.55,
+      "llm": true,
+      "points": [
+        "The scope is limited to receiver-side identities in those firmware images; which specific model"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YNk1iM0VJb2dQTXN2MFhQRlp5QTdWNDEwUFVJRS1nRWJvcU5pV1BGVkZKVWxPc1BzMTQ2WXNkUDdpS1BRWE9JZzc2YTJGVGRRMDIyZzZvY1dzSnF4YjUtYU4wemZuZVRKaWtIdVVhTXpkRVhTUV9UVNIBfkFVX3lxTE9Ic01TRUJKcWNuVXFBNzZqVmRiTkxMMlgwQndNc0tQZGVRV1NCalJraWxlT0VuMGFSN24wQnQwbWNJSE41aTVKZEdGS0JvRk0zMmxrX0tHTzdwQ3ZET2FJOTFXUE5SWnZOUjZtdFgxVTFMbXAtVTJGek9HeWxFUQ?oc=5",
+      "source": "CNBC",
+      "dup_sources": [
+        "CNBC"
+      ],
+      "cross_count": 1,
+      "kind": "观点评论",
+      "summary": "Anthropic 首席执行官达里奥·阿莫代伊在 CBS《60 分钟》访谈中表示，AI 技术比其他技术更复杂、更难以预测，部分科技领袖低估了这一点；被问及是否指黄仁勋和扎克伯格时，他回答“就是这类人”。英伟达高管布莱恩·卡坦扎罗随后公开反驳。",
+      "why": "头部 AI 公司掌门公开警示风险，引发行业路线之争。",
+      "score": 2.41,
+      "llm": true,
+      "points": [
+        "Asked whether he meant Jensen Huang and Mark Zuckerberg, Amodei replied 'that class of people,'",
+        "Nvidia executive Brian Catanzaro publicly pushed back on Amodei's characterization afterward.",
+        "No specific policy, product, or safety commitment was announced; the exchange remains a public "
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Albanese Meets AI Chiefs as Fallout From Cyberattacks Lingers",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOUJ2UGpDa3BHVnc0YmRMaTM2bG91TjJaWUpJRkJrVVFfd1hrYlN6SHh4WC1CY0J0T2syMndvNTlyRy05bmg2WkVjZzV0dXFYVXBzbFdwOTU3aUFWQ05YU0JqZnpra01JWGRzMG1RN2tycVBEZ3hmVUZITUwyb1FicUY4X1BHLVNnT3czanlDbXZIc2NNYzNaQUhHWDgxSTlQSmFHSVFWSUd0SndPX1pEREdB?oc=5",
+      "source": "Bloomberg",
+      "dup_sources": [
+        "Bloomberg"
+      ],
+      "cross_count": 1,
+      "kind": "政策监管",
+      "summary": "澳大利亚总理阿尔巴尼斯在 G20 期间分别与 OpenAI 的奥尔特曼、Anthropic 的阿莫代伊和谷歌的皮查伊会谈，称 AI 领袖“必须成为解决方案，而不是加速器”，并强调人类必须保持对 AI 的控制。此前至少 20 家澳企和两个政府部门遭 AI 主导的黑客攻击，数百万人个人数据受影响。",
+      "why": "国家级网络安全事件推动政府对 AI 巨头直接施压。",
+      "score": 2.72,
+      "llm": true,
+      "points": [
+        "Altman said the attacks did not use OpenAI systems, according to the summary.",
+        "No binding commitments or regulatory measures were disclosed from the meetings; the emphasis wa"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "AI keeps stranding hikers in the wilderness: ‘Talk to a human’",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWG5laXFmekdjSzduVFRkNXhpTmpXOFE1VlV4c2NLOHRaUXJsSEd3MWNIT2xXVTEtaGg2SWU1TkVJRmNwLUZqM1ZhU3ZRS3ZVMUpORm5hTzFmZVhXNlJtNUNscldxdFFxRFM4c2JYcmRxSmluSUxjdXdfVDQ3WlJ5OHB3OA?oc=5",
+      "source": "The Guardian",
+      "dup_sources": [
+        "The Guardian"
+      ],
+      "cross_count": 1,
+      "kind": "行业数据",
+      "summary": "搜救队报告称，用 AI 聊天机器人规划路线的徒步者遇险事件增多。美国森林管理局官员称其团队记录了 3 起与 AI 相关的徒步事故，8 月有 3 名大学生按 Gemini 规划的 8 小时路线攀登沙斯塔山，最终被困两天；大提顿公园负责人称，用 AI 规划行程的游客比例一年内从零升至 26%。",
+      "why": "暴露消费级 AI 建议在生命安全场景的可靠性缺口。",
+      "score": 2.37,
+      "llm": true,
+      "points": [
+        "Grand Teton park officials said the share of visitors planning trips with AI rose from zero to ",
+        "Search and rescue teams report a broader rise in hikers using AI chatbots for route planning an",
+        "The figures cover only specific parks and incidents; no agency-wide count or policy on AI-gener"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "In 2027, Apple could launch smart glasses and so many iPhones",
+      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones",
+      "source": "TechCrunch AI",
+      "dup_sources": [
+        "TechCrunch AI"
+      ],
+      "cross_count": 1,
+      "kind": "产品发布",
+      "summary": "彭博记者马克·古尔曼称，苹果计划在 2027 年 iPhone 发布 20 周年之际推出史上最密集的新品：年初发布 iPhone 18 和 18e，随后是 iPhone Air 2，秋季推出 iPhone 20 Pro、20 Pro Max 和 iPhone Duo 2，并可能首次推出智能眼镜。",
+      "why": "苹果产品节奏与新品类的传闻，牵动供应链与开发者。",
+      "score": 4.95,
+      "llm": true,
+      "points": [
+        "Bloomberg's Mark Gurman reports Apple plans its largest-ever number of iPhones in one calendar ",
+        "The report is based on Gurman's sourcing rather than an Apple announcement; product names and t"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Scammers Use A.I. to Turn Holiday Shopping Into Big Paydays",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE11WDRpTVM1bGI1c200c3c3b1FxSm9KS1dXd1oyT3B3b3Y1bkFvWm05a0s0NXd3RlZTNHhSOTdIZ1RzRG1XVUU0czVlZTFVMXZ4YkItcG05UDRoUDBtMHo4dTJvNU0wbkJaVVF4MnVJdExZOGxTWUN4NXFWMkFlRnc?oc=5",
+      "source": "The New York Times",
+      "dup_sources": [
+        "The New York Times"
+      ],
+      "cross_count": 1,
+      "kind": "行业数据",
+      "summary": "Visa 表示，今年黑色星期五其在美国拦截的可疑欺诈金额比去年增加 75%，交易笔数增加 15%；约 90% 的欺诈尝试可能涉及 AI，犯罪分子用 AI 代理做侦察、给购物者画像，还克隆真实电商网站、模仿亲友声音行骗。FBI 称 2025 年网络犯罪年损失近 210 亿美元，2020 年仅 42 亿。",
+      "why": "电商与支付平台需重估 AI 欺诈风险",
+      "score": 2.09,
+      "llm": true,
+      "points": [
+        "Before this season, criminals used AI agents mainly for reconnaissance and shopper profiling; n"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "There’s more to the AI viking slop that’s circulating the internet",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet",
+      "source": "TechCrunch AI",
+      "dup_sources": [
+        "TechCrunch AI"
+      ],
+      "cross_count": 1,
+      "kind": "观点评论",
+      "summary": "TechCrunch 梳理了网上流传的 AI 生成维京题材音乐视频《One Day Little Viking》：片中金发男孩与父亲的对唱、配乐和台下观众全部由 AI 生成，文章追查了制作者，并分析这类内容为何广泛传播，指出其意象与极右翼政治运动长期使用的维京符号存在关联。",
+      "why": "揭示 AI 内容传播背后的意识形态符号",
+      "score": 4.62,
+      "llm": true,
+      "points": [
+        "The roughly festival-length video pairs an AI-generated boy, Knut, and his father, Ivar, perfor",
+        "TechCrunch traced the video's makers and ties its blond-braided, fur-vested Viking imagery to s",
+        "The clip spread widely online, with the article published December 13, 2026, by reporter Amanda",
+        "The piece does not establish the creators' political intent, leaving open whether the far-right"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "rank": 1,
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "url": "https://arxiv.org/abs/2612.16918",
+      "hf_url": "https://huggingface.co/papers/2612.16918",
+      "org": "",
+      "upvotes": 38,
+      "comments": 2,
+      "github": "https://github.com/Weiyu0726/MiDiVLA",
+      "keywords": [
+        "vision-language-action models",
+        "VLA models",
+        "latent actions",
+        "multi-scale decoupled dynamics modeling"
+      ],
+      "summary": "MiDiVLA 从无标注互联网视频中用多尺度解耦动力学建模学出潜在动作，作为伪标签预训练 VLA，再用少量机器人数据适配。",
+      "why": "给做机器人策略的团队一条低成本路线：把海量无动作标签视频转成预训练信号，直接缓解真机数据稀缺。",
+      "source": "HF Daily",
+      "llm": true
+    },
+    {
+      "rank": 2,
+      "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
+      "url": "https://arxiv.org/abs/2612.13730",
+      "hf_url": "https://huggingface.co/papers/2612.13730",
+      "org": "KVCache.ai",
+      "upvotes": 19,
+      "comments": 5,
+      "github": "https://github.com/kvcache-ai/ktransformers",
+      "keywords": [],
+      "summary": "KT-FT 用 CPU-GPU 协同计算替代传统 offload，配合布局感知与调度优化，在本地异构环境微调万亿参数 MoE。",
+      "why": "隐私敏感场景下本地微调超大 MoE 的可行方案，直接决定显存/PCIe 成本与能否落地。",
+      "source": "HF Daily",
+      "llm": true
+    },
+    {
+      "rank": 3,
+      "title": "Real-Time VLAs with World Model Foresight",
+      "url": "https://arxiv.org/abs/2612.17132",
+      "hf_url": "https://huggingface.co/papers/2612.17132",
+      "org": "Tsinghua University",
+      "upvotes": 23,
+      "comments": 3,
+      "github": "https://github.com/ky-ji/WM4VLA",
+      "keywords": [
+        "vision-language-action (VLA) policies",
+        "asynchronous action chunking",
+        "observation-execution misalignment",
+        "execution-aligned schedule"
+      ],
+      "summary": "WM4VLA 用带时域条件的世界模型预测执行期观测，对齐异步的 VLA 推理与机器人执行节奏。",
+      "why": "把 VLA 推理延迟从实时控制的硬约束变成可补偿项，对部署实时机器人系统有直接工程价值。",
+      "source": "HF Daily",
+      "llm": true
+    },
+    {
+      "rank": 4,
+      "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing",
+      "url": "https://arxiv.org/abs/2612.16694",
+      "hf_url": "https://huggingface.co/papers/2612.16694",
+      "org": "Sony",
+      "upvotes": 24,
+      "comments": 2,
+      "github": "",
+      "keywords": [
+        "pretrained image editors",
+        "denoising steps",
+        "image tokens",
+        "sparse localized inference"
+      ],
+      "summary": "SLICE 对预训练图像编辑器做上下文感知的稀疏推理，只跑被选中的图像 token 及其上下文，并偶尔稠密评估纠正漂移。",
+      "why": "无需重训练即可加速局部编辑，是降低图像编辑产品推理成本的即插即用手段。",
+      "source": "HF Daily",
+      "llm": true
+    },
+    {
+      "rank": 5,
+      "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+      "url": "https://arxiv.org/abs/2612.17335",
+      "hf_url": "https://huggingface.co/papers/2612.17335",
+      "org": "Sony",
+      "upvotes": 29,
+      "comments": 3,
+      "github": "https://github.com/cvlab-kaist/ReMemSplat",
+      "keywords": [],
+      "summary": "Sony 提出带 token 记忆检索的前馈流式 3DGS，用记忆检索消除重叠区域冗余高斯并抑制跨 chunk 漂移。",
+      "why": "面向长序列流式重建的显存与累积误差问题，对实时 3D 重建/场景更新的工程可行性关键。",
+      "source": "HF Daily",
+      "llm": true
+    }
+  ],
+  "contrast": [],
+  "editor_note": "今天中英榜单几乎完全错位，没有一条共同事件；中文侧集中在产品与模型发布，英文侧则被 Anthropic 相关话题占据多条，从用户诉求到 CEO 表态，是少见的单公司密集信号。",
+  "editor_note_auto": true,
+  "candidate_count": 95,
+  "recurated": true,
+  "recurated_reason": "candidates filtered by URL/title against prior 10 issues before LLM curation; replaced zh TRACE Act repeat (12-11), zh CANN/Ascend repeat (12-11), zh AI+ 70% target stale (2025 policy), zh GPT-6.3 Astra review with meta summary, zh Model 7 empty summary (12-13), zh TensorFlow draft summary rewritten from release notes; en Nano Banana 3 repeat (12-09), en video-games/Tetris repeat (12-13), en SID 'public internet every 15 days' stale (Nov 14 paper), en Economist recursive self-improvement title-only summary, en HDCP summary corrected (303 monitor models, 12 keys), en Amodei and Albanese thin summaries rewritten with verified details; replacements are LLM-written entries from the same filtered pool",
+  "published_at": "2026-12-13T22:54:36.295570+00:00"
+}

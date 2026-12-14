@@ -1,0 +1,240 @@
+{
+  "title": "X AI 日报",
+  "date": "2026-12-14",
+  "weekdayHint": "周一",
+  "window": "2026-12-13 上午 至 2026-12-14 上午（Asia/Shanghai）",
+  "coverage": "完整",
+  "summary": "本窗主线是「OpenAI 数学声称进入外部复核，与 token 价格下降、算力租金上升的对照」。MIT 的 Andrew Sutherland 与滑铁卢大学的 Michael Rubinstein 公布了对 OpenAI 数学手稿 Lean 形式化的独立复核，扩展黎曼猜想相关检查通过，但复核者都提醒形式化命题是否等同论文声称仍需数学家判断。产品侧，Meta 自 12 月 14 日起在美国及多数市场限制通用 AI 助手使用 WhatsApp Business API。算力侧，a16z 称 4 月以来单位 token 价格下降约 70%，token 支出仍约增至 3 倍，H200、B200 租金涨至两倍以上；OpenRouter 给出平台智能体 token 的周度总量。中文侧，MiniMax 订阅计划接入自托管的 DeepSeek Flash；WSJ 报道上海原市委书记被查据报与 AI 政策分歧有关。",
+  "storyCount": 6,
+  "editor_note_list": "最新一期（12/14）主线：OpenAI 数学声称进入外部复核，与 token 价格下降、算力租金上升的对照。按本站编辑标准，优先一手、可核验的材料——Lean 复核结论回对 MIT 与滑铁卢大学的复核页面；token 与 GPU 价格倍数回对 a16z 原帖，并注明其图表文章的统计口径不同；MiniMax 的吞吐与成本数字回对 MiniMax 原帖全文，标明为厂商自报；WhatsApp 限制的生效日期与保留地区回对 Instinct 创始人原帖及媒体报道；上海 AI 政策报道标明为 WSJ 援引知情人士。对机器复核与匿名信源报道，写明各自能证明什么、不能证明什么；少放纯观点与二手解读作头条。",
+  "sections": [
+    {
+      "id": "models-products",
+      "title": "模型、产品与应用",
+      "stories": [
+        {
+          "id": "whatsapp-general-purpose-assistants",
+          "title": "Meta 自 12 月 14 日起在美国及多数市场限制通用 AI 助手使用 WhatsApp Business API；Instinct 创始人称其仅在欧洲、巴西、土耳其继续留在 WhatsApp",
+          "what": "12 月 14 日，Meta 开始限制通用 AI 助手（general-purpose AI assistants）使用 WhatsApp Business API。Meta 对媒体的说法是「General purpose AI assistants are not permitted to use the WhatsApp Business API」。个人助手 Instinct 的创始人 @noahrshinn 12/11 04:01 发帖称，Instinct 将只在欧洲、巴西、土耳其继续留在 WhatsApp，并已上线美国的 RCS、Signal、Telegram 和自家移动应用，受影响用户的记忆、已连接账户和进行中的任务可以一并迁移。周末 X 上的讨论集中在平台对第三方助手的控制权，以及英国竞争监管机构此前已就此展开调查。",
+          "why": "这是平台规则在生效日当天落地：通用助手与企业自建的客服机器人被区别对待。对依赖第三方聊天渠道分发的 AI 助手来说，渠道方的条款可以直接改变可用市场。",
+          "posts": [
+            {
+              "label": "Instinct 创始人：12 月 14 日起 Meta 限制个人助手使用 WhatsApp，Instinct 仅在欧洲、巴西、土耳其保留",
+              "handle": "@noahrshinn",
+              "time": "12-11 04:01",
+              "views": "约 87.7 万",
+              "likes": "2246",
+              "replies": "315",
+              "url": "https://x.com/noahrshinn/status/2131117076299579729"
+            },
+            {
+              "label": "Kunal Bahl：Instinct 转向自家应用，或反而成为利好",
+              "handle": "@1kunalbahl",
+              "time": "12-12 13:06",
+              "views": "约 4.8 万",
+              "likes": "598",
+              "replies": "41",
+              "url": "https://x.com/1kunalbahl/status/2131616596619657616"
+            },
+            {
+              "label": "转述：12 月 14 日起美国、印度及多数市场的通用 AI 助手离开 WhatsApp",
+              "handle": "@IamBobbikings",
+              "time": "12-13 16:15",
+              "views": "59",
+              "likes": "8",
+              "replies": "1",
+              "url": "https://x.com/IamBobbikings/status/2132026536333050170"
+            }
+          ],
+          "verify": "生效日期 12 月 14 日、保留地区欧洲／巴西／土耳其，回对 @noahrshinn 原帖；Meta 关于通用 AI 助手不得使用 WhatsApp Business API 的表述，回对 Engadget（12/10）与 CNET（12/11）的报道。创始人原帖发布于窗口之前，列入是因为限制在本窗口内的 12 月 14 日生效。",
+          "judgment": "Meta 的规则针对的是「通用」AI 助手，企业为自己客户部署的业务机器人不在同一口径内。欧洲、巴西、土耳其的例外与当地监管有关，后续是否调整取决于监管进展；目前没有看到 Meta 官方账号在 X 上就此发布说明。"
+        }
+      ]
+    },
+    {
+      "id": "science-society",
+      "title": "科研与社会",
+      "stories": [
+        {
+          "id": "openai-math-independent-lean-checks",
+          "title": "OpenAI 数学手稿的独立 Lean 复核：MIT 的 Andrew Sutherland 报告扩展黎曼猜想相关检查全部通过，abc 猜想 4 个挑战中 3 个通过；滑铁卢大学的 Michael Rubinstein 另行复核扩展黎曼猜想证明，称全部检查通过",
+          "what": "12/12 上线的 openai/math 12 篇手稿，在本窗口迎来外部复核结果。MIT 数学系高级研究科学家 Andrew Sutherland 在个人主页公布三组复核页面（页面标注更新时间为 12/13 05:00–06:01 北京时间）：扩展黎曼猜想一组的两个挑战「全部通过」，证明模块及依赖共 1,081 个模块、199,784 行 Lean，Lean 内核与 lean4lean 对 2,008 个模块（含 abc 证明的 927 个模块）的逐模块回放全部接受，5 个定理只依赖 propext、Classical.choice、Quot.sound 三条标准公理。abc 猜想一组 4 个挑战中 3 个通过全部检查；第 4 个 MinimalFourTermException 被 Comparator 以「Const does not match」拒绝，Sutherland 说明原因是 Lean 自动生成的辅助类型类证明项不同，属于证明层面的差异而非命题或定义不同。Schanuel 猜想一组列出的 9 个挑战均显示通过全部检查，但页面整体状态仍标为「running」，其中一项全闭包回放尚未完成。滑铁卢大学的 Michael Rubinstein 另行复核了扩展黎曼猜想的 Lean 证明，页面写明「every check passed」。X 上，@Jack______M 12/13 05:56 列出 Sutherland 与 Adam Topaz 的独立检查链接；@NikolaiHri60143 11:25 与 @superalesha 15:29 转述 MIT 复核的模块数与行数。",
+          "why": "12/13 报道这些手稿时，尚无外部独立确认。机器复核给出了第一批可查的结果：形式化证明能否通过多个证明检查器。它把讨论从「声称」推进到「形式化部分已被外部重跑」，但也明确了下一步的瓶颈。",
+          "posts": [
+            {
+              "label": "Jack：扩展黎曼猜想已通过 Sutherland 与 Adam Topaz 的独立检查",
+              "handle": "@Jack______M",
+              "time": "12-13 05:56",
+              "views": "1834",
+              "likes": "31",
+              "replies": "2",
+              "url": "https://x.com/Jack______M/status/2131870956973105622"
+            },
+            {
+              "label": "中文转述：MIT 独立校验报告，并提示验证边界",
+              "handle": "@NikolaiHri60143",
+              "time": "12-13 11:25",
+              "views": "278",
+              "likes": "3",
+              "replies": "0",
+              "url": "https://x.com/NikolaiHri60143/status/2131953717981446334"
+            },
+            {
+              "label": "superalesha：列出 MIT 对扩展黎曼猜想 Lean 证明的独立复核来源",
+              "handle": "@superalesha",
+              "time": "12-13 15:29",
+              "views": "1478",
+              "likes": "11",
+              "replies": "2",
+              "url": "https://x.com/superalesha/status/2132014992941809979"
+            },
+            {
+              "label": "Schanuel 证明约 140 万行 Lean，逐模块检查因内存不足中途停止",
+              "handle": "@zyvre_ic",
+              "time": "12-13 18:00",
+              "views": "19",
+              "likes": "0",
+              "replies": "0",
+              "url": "https://x.com/zyvre_ic/status/2132052968887267395"
+            }
+          ],
+          "verify": "1,081 个模块、199,784 行、「all pass」、2,008 个模块回放、三条公理，回对 MIT math.mit.edu/~drew/erh/ 页面；abc 一组「3 of 4 challenges pass every check」及 MinimalFourTermException 的失败原因，回对 math.mit.edu/~drew/abc/；Schanuel 一组 9 个挑战状态与「running」，回对 math.mit.edu/~drew/schanuel/；Rubinstein 的结论回对其滑铁卢大学页面。",
+          "judgment": "Lean 检查证明的是：OpenAI 挑战文件里写下的形式化命题可以从公理推出。Sutherland 与 Rubinstein 都写明，这些形式化命题是否准确表达论文声称的数学结果，是另一个问题，现有检查不能回答；这仍需数学家审阅，目前也没有同行评审结论。abc 一组未通过的那一项，按复核者的说明是辅助证明项不一致，但在修正前它确实没有通过 Comparator。"
+        }
+      ]
+    },
+    {
+      "id": "compute-industry",
+      "title": "算力与产业",
+      "stories": [
+        {
+          "id": "a16z-token-price-gpu-rent",
+          "title": "a16z：4 月以来 token 用量约增至 10 倍、token 支出约增至 3 倍、单位 token 价格下降约 70%；同期 H200 租金约涨至 2.2 倍、B200 约 2.1 倍",
+          "what": "北京时间 12/13 23:30，@a16z 发帖称，token 价格大幅下降，但用量增长更快，token 支出仍增至约 3 倍：自 4 月以来，token 用量约增至 10 倍，token 支出约增至 3 倍，单位 token 价格下降约 70%。同一时期，承载这些 token 的多数 GPU 租金上涨：H200 约涨至 2.2 倍，B200 约 2.1 倍，H100 上涨 68%，RTX PRO 6000 上涨 47%，A100 下降 16%。a16z 称之为杰文斯悖论：更便宜的 token 带来了更多需求。",
+          "why": "这组数据把「推理变便宜」与「算力变贵」放在同一时间段对照：模型层价格下降，并没有同步降低 GPU 租赁价格。对企业采购和云算力定价的判断有直接参考意义。",
+          "posts": [
+            {
+              "label": "a16z：token 更便宜，但支出仍增至约 3 倍；GPU 租金多数上涨",
+              "handle": "@a16z",
+              "time": "12-13 23:30",
+              "views": "约 8.8 万",
+              "likes": "948",
+              "replies": "57",
+              "url": "https://x.com/a16z/status/2132135972896936425"
+            },
+            {
+              "label": "Ornn：a16z 引用 Ornn Compute Price Index，H200 与 B200 成交价自 4 月以来翻倍以上",
+              "handle": "@OrnnExchange",
+              "time": "12-14 05:16",
+              "views": "1017",
+              "likes": "19",
+              "replies": "1",
+              "url": "https://x.com/OrnnExchange/status/2132223036107469130"
+            }
+          ],
+          "verify": "各项倍数与百分比均来自 @a16z 原帖。a16z 12/11 的 Charts of the Week 写明数据来自 Ornn Data 与 OpenRouter，但该文以「年初至今」为口径：支出约 +300%、token 消耗约 +1,000%、综合单位 token 价格约 -30%，并提醒这类数据代表性不足。帖中「自 4 月以来」的口径与文章口径不同，不能互相替代。",
+          "judgment": "这是基于 OpenRouter 平台与 Ornn 租金数据的统计，不代表全部 AI 用量或全部 GPU 租赁市场。杰文斯悖论是 a16z 给出的解释框架，不是由这组数据单独证明的因果结论。"
+        },
+        {
+          "id": "openrouter-agentic-tokens",
+          "title": "OpenRouter：11 月 23 日当周平台上的智能体 token 为 203 万亿；若按过去一年的增速推算，2027 年 12 月初将达 5.6 千万亿",
+          "what": "北京时间 12/13 03:05，@OpenRouter 发帖称，其平台上 11 月 23 日当周的智能体（agentic）token 为 203 万亿；按过去一年的 token 增速推算，到 2027 年 12 月初将达 5.6 千万亿。帖中注明这是 OpenRouter 平台数据，且推算假设沿用去年的增速。",
+          "why": "智能体调用是 token 需求增长的主要来源之一。平台方给出的周度总量和一年后的外推值，提供了一个可对照的量级。",
+          "posts": [
+            {
+              "label": "OpenRouter：11 月 23 日当周智能体 token 203 万亿，按去年增速推算 2027 年 12 月初为 5.6 千万亿",
+              "handle": "@OpenRouter",
+              "time": "12-13 03:05",
+              "views": "约 1.8 万",
+              "likes": "163",
+              "replies": "29",
+              "url": "https://x.com/OpenRouter/status/2131827759982989677"
+            }
+          ],
+          "verify": "203 万亿、5.6 千万亿、统计周与推算假设均来自 @OpenRouter 原帖。",
+          "judgment": "203 万亿只统计 OpenRouter 平台，不是全行业总量。5.6 千万亿是按历史增速做的线性外推，OpenRouter 自己注明了假设，不能当作预测结论。"
+        }
+      ]
+    },
+    {
+      "id": "china-ai",
+      "title": "中文 AI 生态",
+      "stories": [
+        {
+          "id": "minimax-plan-deepseek-flash",
+          "title": "MiniMax 订阅计划接入自托管的 DeepSeek Flash：基于 DeepInfer 优化后，相同 GPU 与请求负载下 Prefill 吞吐高 5%、Decode 高 15%；官方称 M4 搭配 Flash 在常见开发任务上 token 成本降低 72%",
+          "what": "北京时间 12/13 16:23，MiniMax 的 @Ronny_MiniMax 发帖称，MiniMax Plan 现已支持 MiniMax 自托管的 DeepSeek Flash，并针对真实智能体负载调优推理。MiniMax 在 DeepSeek 开源推理引擎 DeepInfer 之上优化了投机解码、底层 kernel 与运行时开销，在相同 GPU 和请求负载下，Prefill 吞吐比开源实现高 5%，Decode 吞吐高 15%。DeepSeek Flash 在所有 MiniMax Plan 档位可用，API 价格与 DeepSeek 官方标价相同，包括峰谷价格。官方建议用 M4 处理复杂任务，或让 M4 做协调、DeepSeek Flash 做执行；在常见开发任务上，这种搭配的效果接近单独使用 M4，token 成本降低 72%。@MiniMax_Code 22:46 发帖称 DeepSeek Flash 已进入每一档 MiniMax 订阅；@Ronny_MiniMax 18:11 回复称国际版计划也已加入。",
+          "why": "一家模型公司在自家订阅产品中接入竞争对手的开源模型，并按对方官方价格提供，说明模型路由和推理优化正在成为订阅产品的竞争点。成本下降 72% 的说法来自厂商自己的任务设置。",
+          "posts": [
+            {
+              "label": "Ronny（MiniMax）：MiniMax Plan 支持自托管 DeepSeek Flash，Prefill +5%、Decode +15%",
+              "handle": "@Ronny_MiniMax",
+              "time": "12-13 16:23",
+              "views": "约 6.1 万",
+              "likes": "444",
+              "replies": "93",
+              "url": "https://x.com/Ronny_MiniMax/status/2132028673817751833"
+            },
+            {
+              "label": "Ronny（MiniMax）：说明为何把 DeepSeek Flash 引入 M Plan",
+              "handle": "@Ronny_MiniMax",
+              "time": "12-13 18:10",
+              "views": "约 1.6 万",
+              "likes": "251",
+              "replies": "48",
+              "url": "https://x.com/Ronny_MiniMax/status/2132055500585918587"
+            },
+            {
+              "label": "MiniMax Code：DeepSeek Flash 已进入每一档 MiniMax 订阅",
+              "handle": "@MiniMax_Code",
+              "time": "12-13 22:46",
+              "views": "约 1.7 万",
+              "likes": "393",
+              "replies": "18",
+              "url": "https://x.com/MiniMax_Code/status/2132124901347909763"
+            }
+          ],
+          "verify": "Prefill +5%、Decode +15%、价格与 DeepSeek 官方标价相同、72% 成本下降，均来自 @Ronny_MiniMax 12/13 16:23 原帖全文；覆盖全部档位来自 @MiniMax_Code 原帖，国际版来自其回复。",
+          "judgment": "吞吐提升与 72% 成本下降都是 MiniMax 自报数据，测试任务与负载条件未在帖中完整公开，尚无第三方复测。72% 针对的是「常见开发任务」上的 M4 搭配方案，不等于所有任务都能降到这一幅度。"
+        },
+        {
+          "id": "wsj-shanghai-ai-oversight",
+          "title": "WSJ：上海原市委书记陈吉宁被查，据报与 AI 政策上的分歧有关；调查人员已询问上海部分 AI 公司高管",
+          "what": "《华尔街日报》12 月 13 日报道，据知情人士，上海原市委书记陈吉宁被查，与 AI 政策上的分歧有关。报道称，习近平 7 月到访上海后，认为当地 AI 产业发展不及杭州，并担心上海 AI 产业增长过快，超出党的监管能力。报道还称，调查陈吉宁的人员已询问上海部分 AI 公司的高管。中方此前未说明 11 月 24 日对陈吉宁立案调查的原因。X 上，@Polymarket 12/14 03:44 转述称，习近平据报担心中国 AI 产业发展快于党维持监管的能力。",
+          "why": "如果报道属实，地方 AI 产业的发展节奏与监管之间的张力，已经进入高层人事变动的解释框架，可能影响外界对国内 AI 监管取向的判断。",
+          "posts": [
+            {
+              "label": "Polymarket 转述 WSJ：习近平据报担心中国 AI 产业发展快于党的监管能力",
+              "handle": "@Polymarket",
+              "time": "12-14 03:44",
+              "views": "约 12.8 万",
+              "likes": "2213",
+              "replies": "114",
+              "url": "https://x.com/Polymarket/status/2132199880005222667"
+            },
+            {
+              "label": "Cornyn 引用 WSJ 原文：上海 AI 产业增长超出党的监管能力",
+              "handle": "@JohnCornyn",
+              "time": "12-13 21:46",
+              "views": "5813",
+              "likes": "41",
+              "replies": "13",
+              "url": "https://x.com/JohnCornyn/status/2132109991347683491"
+            },
+            {
+              "label": "转述 WSJ：调查人员询问 AI 公司高管，并将 AI 政策分歧与陈吉宁被查联系起来",
+              "handle": "@lil_disruptor",
+              "time": "12-13 11:23",
+              "views": "752",
+              "likes": "1",
+              "replies": "1",
+              "url": "https://x.com/lil_disruptor/status/2131953077125099697"
+            }
+          ],
+          "verify": "报道标题与 12 月 13 日的发布时间回对 WSJ 文章页；「7 月到访」「不及杭州」「调查人员询问 AI 高管」等内容来自 WSJ 报道的多方转述，WSJ 原文为付费内容，未能逐句核对全文。",
+          "judgment": "这是基于知情人士的报道，官方没有对调查原因作出说明。高层人事变动通常有多重原因，AI 政策分歧是否为主因无法从公开信息确认；也不宜据此推断全国层面的 AI 监管政策将收紧。"
+        }
+      ]
+    }
+  ]
+}

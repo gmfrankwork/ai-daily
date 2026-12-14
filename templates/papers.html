@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}论文精选 {{ day.date }} — {{ site.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="date">{{ day.date }}<span class="dot">·</span><span class="wd">{{ weekday }}</span></h1>
+  <p class="meta">
+    今日 {{ day.papers|length }} 篇 · 来自 Hugging Face Daily Papers + arXiv 最新提交
+    {% if not is_index %}· <a href="{{ root }}papers.html">最新一期</a>{% endif %}
+  </p>
+</section>
+
+<ol class="paper-list">
+  {% for p in day.papers %}
+  <li>
+    <p class="paper-summary">{{ p.summary or p.title }}</p>
+    <p class="paper-title">
+      <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>
+    </p>
+    {% if p.why %}<p class="lead-why">{{ p.why }}</p>{% endif %}
+    <p class="item-meta">
+      {% if p.org %}<span class="src">{{ p.org }}</span>{% endif %}
+      {% if p.upvotes %}<span class="dup">{{ p.upvotes }} 赞</span>{% endif %}
+      <span class="src">{{ p.source }}</span>
+      {% if p.github %}<a class="paper-link" href="{{ p.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      <a class="paper-link" href="{{ p.hf_url }}" target="_blank" rel="noopener noreferrer">HF</a>
+    </p>
+  </li>
+  {% else %}
+  <li class="empty">今日暂无论文</li>
+  {% endfor %}
+</ol>
+
+{% if nav.older or nav.newer %}
+<nav class="daynav">
+  <div class="daynav-side">
+    {% if nav.older %}<a href="{{ root }}d/{{ nav.older }}-papers.html">← {{ nav.older }}</a>{% endif %}
+  </div>
+  <a class="daynav-all" href="{{ root }}archive.html">全部期次</a>
+  <div class="daynav-side daynav-right">
+    {% if nav.newer %}<a href="{{ root }}d/{{ nav.newer }}-papers.html">{{ nav.newer }} →</a>{% endif %}
+  </div>
+</nav>
+{% endif %}
+{% endblock %}

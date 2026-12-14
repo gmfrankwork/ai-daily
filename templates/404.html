@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}页面不存在 — {{ site.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>这个页面不存在</h1>
+  <p class="meta">可能是链接过期，或者那天的日报还没生成。</p>
+</section>
+<p style="margin-top:24px;font-size:14px">
+  <a href="{{ root }}index.html">回首页</a> ·
+  <a href="{{ root }}zh.html">中文选题</a> ·
+  <a href="{{ root }}en.html">英文选题</a> ·
+  <a href="{{ root }}x.html">X热点</a>
+</p>
+{% endblock %}
