@@ -6,7 +6,11 @@ Daily Chinese and English AI news rankings, plus X highlights: collected automat
 
 Reference site: https://ai-daily-2va.pages.dev
 
-For installation, daily publishing, edits, and deployment, see the [usage manual](docs/使用手册.md) (Chinese).
+![Homepage](docs/images/home.png)
+
+![Homepage, narrow screen](docs/images/home-mobile.png)
+
+For installation, daily publishing, edits, and deployment, see the [usage manual](docs/manual.en.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Each issue includes:
 
@@ -131,6 +135,12 @@ If Web Analytics is already enabled on the Pages project, leave this empty to av
 This repository **does not include** the launchd `.plist` files or an installer. Write them for your own paths if you need them. On Linux, cron can call `scripts/daily.sh`.
 
 `backfill_*.py`, `reprocess.py`, `refill.py`, `fix_thin.py`, and `fill_points.py` under `scripts/` are helpers for backfilling or rewriting historical data. Daily runs do not need them.
+
+---
+
+## Contributing
+
+Setup, the sample build, secrets, and the copyright boundary are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
